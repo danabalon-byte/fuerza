@@ -1,0 +1,2934 @@
+{
+ "meta": {
+  "version": "0.2.0",
+  "idioma": "es-neutro",
+  "fecha": "2026-12-22",
+  "perfil_objetivo": "Ciclista de ultradistancia adulto, principiante en pesas, con antecedente de lesión de hombro resuelta.",
+  "equipo_disponible": [
+   "Set Boomfit 50 kg: 4 discos de 5 kg, 4 de 2,5 kg, 6 de 1,25 kg y 6 de 0,5 kg (40,5 kg en discos); 2 barras cortas con agarre engomado (35 cm), 2 barras largas unibles (149 cm con el acople), 6 seguros. Barra corta con 2 seguros ≈1,5 kg: por verificar (pesarla).",
+   "Carga máxima por mancuerna con 2 mancuernas iguales: 20 kg (por lado 1 disco de cada tamaño). Con una sola mancuerna sube más, limitada por el largo útil de la rosca (por verificar).",
+   "banca de la casa (2 m × 27 cm × 45 cm; capacidad de peso por verificar)",
+   "sillas del comedor (apoyo auxiliar; firmeza por verificar)",
+   "banda elástica (resistencias sugeridas: 5 kg para hombros y movilidad, 15 a 25 kg para remo y core, lazo de 15 a 22 kg para glúteo; las resistencias de compra están por confirmar)",
+   "banco de pesas Sportime MUNDO-1505 (en evaluación)"
+  ],
+  "aviso": "Contenido educativo; no reemplaza la evaluación de un profesional de la salud.",
+  "nota_dosis": "Dosis por defecto = fase F0 (técnica): RIR 3-4.",
+  "campo_media": "Pendiente: video_url/imagen_url/fuente/licencia por ejercicio (preferencia: videos pedagógicos de uso libre)."
+ },
+ "ejercicios": [
+  {
+   "id": "goblet-squat",
+   "nombre": "Sentadilla goblet",
+   "categoria": "fuerza",
+   "region": "piernas (cuádriceps, glúteos)",
+   "tipo": "fuerza",
+   "equipo": [
+    "mancuerna"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 12,
+    "segundos": null,
+    "por_lado": false,
+    "descanso_s": 90
+   },
+   "indicaciones": [
+    "Sostén una mancuerna vertical pegada al esternón, codos hacia abajo.",
+    "Pies al ancho de hombros, puntas levemente afuera.",
+    "Baja llevando la cadera atrás y abajo, rodillas en la línea de los pies.",
+    "Tronco largo; baja hasta donde mantengas la espalda neutra.",
+    "Sube empujando el suelo con todo el pie."
+   ],
+   "errores_comunes": [
+    "Rodillas que colapsan hacia adentro.",
+    "Talones que se despegan.",
+    "Redondear la zona lumbar al fondo."
+   ],
+   "respiracion": "Inhala al bajar, exhala al pasar el punto más difícil de la subida.",
+   "regresion": "Sentadilla a silla (tocar el asiento y subir) sin peso o con mancuerna liviana.",
+   "progresion": "Subir peso por doble progresión; luego pausa de 2 s abajo o tempo 3-1-1.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Mantén la mancuerna pegada al cuerpo para no cargar los hombros al frente; si molesta, sostén por los extremos con codos bajos.",
+   "contraindicaciones": "Dolor agudo de rodilla o cadera durante el movimiento: reducir profundidad.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "Mochila con libros o bidón de agua sostenido al pecho.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=5HHITKuLxUs",
+     "titulo": "Cómo Hacer Sentadilla Goblet Con Mancuerna (Tutorial Paso a Paso)",
+     "canal": "Your House Fitness",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=x4hJCELRIdQ",
+     "titulo": "Sentadilla goblet con MANCUERNA paso a paso: agarre y recorrido",
+     "canal": "Vitar Club",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [
+    {
+     "url": "https://www.vitonica.com/musculacion/sentadilla-goblet-para-trabajar-gluteos-piernas-como-hacerla-forma-correcta-cuales-sus-beneficios",
+     "titulo": "Sentadilla goblet: cómo hacerla de forma correcta (Vitónica)"
+    }
+   ]
+  },
+  {
+   "id": "bulgarian-split-squat",
+   "nombre": "Sentadilla búlgara",
+   "categoria": "fuerza",
+   "region": "piernas (cuádriceps, glúteos), unilateral",
+   "tipo": "fuerza",
+   "equipo": [
+    "mancuernas",
+    "silla o banca"
+   ],
+   "nivel": "intermedio",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 10,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 90
+   },
+   "indicaciones": [
+    "Empeine del pie trasero sobre la banca (45 cm) o una silla estable apoyada contra la pared.",
+    "Paso largo: cerca de 1 largo de pierna entre un pie y el otro; los pasos cortos cargan más la rodilla y trabajan menos el glúteo.",
+    "Baja recto hasta que la rodilla trasera quede cerca del suelo. La espinilla delantera puede inclinarse unos 30°: no hace falta mantenerla vertical.",
+    "Tronco con su inclinación natural (≈15°). Inclinarlo hasta ≈40° da más glúteo e isquios, pero no es la técnica por defecto.",
+    "Sube empujando con el talón delantero."
+   ],
+   "errores_comunes": [
+    "Paso demasiado corto (pie delantero muy cerca de la banca).",
+    "Rodilla delantera que se va hacia adentro.",
+    "Perder el equilibrio por usar una silla inestable o con ruedas."
+   ],
+   "respiracion": "Inhala al bajar, exhala al subir.",
+   "regresion": "Zancada estática con ambos pies en el suelo, sin peso y con apoyo de una mano en la pared.",
+   "progresion": "Mancuernas a los costados; luego tempo lento al bajar (3 s).",
+   "precaucion_hombro": false,
+   "nota_hombro": "Mancuernas colgando a los costados con hombros relajados; no encoger. Si el agarre o el hombro molestan, usar una sola mancuerna goblet.",
+   "contraindicaciones": "Inestabilidad de tobillo o rodilla; vértigo. Solo con silla firme (sin ruedas), idealmente contra la pared.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "Peldaño bajo de escalera como apoyo trasero y mochila con peso.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=IdilLr9nyuQ",
+     "titulo": "Como Hacer Sentadilla Bulgara (Tutorial Paso a Paso)",
+     "canal": "Your House Fitness",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=cxmaWMtAvHI",
+     "titulo": "Sentadilla Búlgara - TÉCNICA / Biomecánica - Ejercicios para Piernas (Énfasis Cuádriceps)",
+     "canal": "ROA FIT | Entrenador personal Fitness",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [
+    {
+     "url": "https://www.vitonica.com/entrenamiento/como-hacer-sentadillas-bulgaras-correctamente-que-tener-cuenta-para-introducirlas-tu-entrenamiento",
+     "titulo": "Cómo hacer sentadillas búlgaras correctamente (Vitónica)"
+    }
+   ]
+  },
+  {
+   "id": "romanian-deadlift",
+   "nombre": "Peso muerto rumano",
+   "categoria": "fuerza",
+   "region": "cadena posterior (isquiotibiales, glúteos, erectores)",
+   "tipo": "fuerza",
+   "equipo": [
+    "barra",
+    "mancuernas"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 12,
+    "segundos": null,
+    "por_lado": false,
+    "descanso_s": 90
+   },
+   "indicaciones": [
+    "Pies al ancho de cadera, barra o mancuernas pegadas a los muslos.",
+    "Rodillas levemente flectadas y fijas durante todo el movimiento.",
+    "Lleva la cadera hacia atrás como cerrando una puerta con los glúteos; la carga baja rozando las piernas.",
+    "Baja hasta sentir tensión en isquiotibiales manteniendo la espalda neutra (habitualmente bajo la rodilla).",
+    "Sube empujando la cadera adelante, sin hiperextender la espalda arriba."
+   ],
+   "errores_comunes": [
+    "Redondear la espalda para bajar más.",
+    "Alejar la carga del cuerpo.",
+    "Convertirlo en sentadilla flectando mucho las rodillas."
+   ],
+   "respiracion": "Inhala y bloquea el abdomen arriba, baja con el aire retenido o exhalando suave, exhala al terminar la subida.",
+   "regresion": "Bisagra de cadera con un palo de escoba en la espalda (3 contactos: cabeza, dorsal, sacro) sin carga.",
+   "progresion": "Más peso por doble progresión; luego versión a una pierna (peso muerto rumano unilateral) con mancuerna.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Hombros atrás y abajo, brazos como ganchos. La barra larga carga el agarre, no el hombro, si se mantiene pegada al cuerpo.",
+   "contraindicaciones": "Lumbalgia aguda o dolor irradiado a la pierna: no realizar y consultar.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "Mochila sostenida con ambas manos o bidones de agua.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=9j_L1KgpK8Y",
+     "titulo": "Cómo Hacer un Peso Muerto Rumano con Mancuernas (Tutorial Paso a Paso)",
+     "canal": "Your House Fitness",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=uHjmzu_JRXk",
+     "titulo": "Peso Muerto Rumano con Mancuernas ✅ Técnica Correcta",
+     "canal": "ERRE COMPLETE",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=C1BdneYTEVw",
+     "titulo": "Peso muerto rumano con mancuernas / DB RDL",
+     "canal": "Carlos Casado Coach",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [
+    {
+     "url": "https://www.vitonica.com/entrenamiento/como-hacer-peso-muerto-rumano-mancuernas-paso-a-paso",
+     "titulo": "Cómo hacer peso muerto rumano con mancuernas paso a paso (Vitónica)"
+    }
+   ]
+  },
+  {
+   "id": "single-leg-glute-bridge",
+   "nombre": "Puente de glúteo a una pierna",
+   "categoria": "fuerza",
+   "region": "glúteos, isquiotibiales",
+   "tipo": "fuerza",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 12,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 60
+   },
+   "indicaciones": [
+    "Acostado boca arriba, una rodilla flectada con el pie cerca del glúteo, la otra pierna extendida o abrazada al pecho.",
+    "Empuja con el talón y eleva la cadera hasta alinear rodilla, cadera y hombro.",
+    "Pelvis nivelada: no dejar caer el lado libre.",
+    "Pausa 1-2 s arriba apretando el glúteo."
+   ],
+   "errores_comunes": [
+    "Arquear la zona lumbar en vez de extender la cadera.",
+    "Pelvis que rota hacia el lado libre.",
+    "Empujar con la punta del pie."
+   ],
+   "respiracion": "Exhala al subir, inhala al bajar.",
+   "regresion": "Puente con ambas piernas.",
+   "progresion": "Pausa más larga arriba, pie sobre una superficie elevada o mancuerna sobre la cadera.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Brazos apoyados en el suelo a los costados; no empujar con los hombros.",
+   "contraindicaciones": "Calambre de isquiotibiales: acercar el pie al glúteo.",
+   "momento": [
+    "fuerza",
+    "despues"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=gKuMm9LpA10",
+     "titulo": "Puente de glúteo a una pierna: técnica y cadera estable",
+     "canal": "Vitar Club",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=7f4Ey9AnRyY",
+     "titulo": "Cómo Hacer el Puente de Glúteo a Una Pierna",
+     "canal": "Your House Fitness",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [],
+   "banda": "Opcional: banda de lazo (glute band) de 15 kg sobre las rodillas, empujando hacia afuera para activar el glúteo medio. Sube a 22 kg cuando la pelvis se mantenga nivelada."
+  },
+  {
+   "id": "hip-thrust",
+   "nombre": "Hip thrust (empuje de cadera)",
+   "categoria": "fuerza",
+   "region": "glúteos",
+   "tipo": "fuerza",
+   "equipo": [
+    "barra",
+    "mancuerna",
+    "silla o banca",
+    "toalla o almohadilla"
+   ],
+   "nivel": "intermedio",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 12,
+    "segundos": null,
+    "por_lado": false,
+    "descanso_s": 90
+   },
+   "indicaciones": [
+    "Parte alta de la espalda (bajo las escápulas) apoyada en el borde de una banca estable contra la pared.",
+    "Barra o mancuerna sobre la cadera, protegida con toalla doblada o almohadilla.",
+    "Pies al ancho de cadera; arriba las tibias quedan verticales.",
+    "Empuja con los talones hasta alinear tronco y muslos; mentón levemente recogido.",
+    "Baja controlado sin perder el apoyo de la espalda."
+   ],
+   "errores_comunes": [
+    "Hiperextender la zona lumbar arriba.",
+    "Usar una silla que se desplaza o vuelca.",
+    "Pies demasiado lejos (trabaja isquiotibial) o demasiado cerca (rodilla)."
+   ],
+   "respiracion": "Inhala abajo, exhala al subir y bloquea arriba 1 s.",
+   "regresion": "Puente de glúteo en el suelo con ambas piernas y peso sobre la cadera.",
+   "progresion": "Más carga por doble progresión; luego versión a una pierna.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Brazos sujetan la barra sin empujar; no apoyar el borde de la banca sobre la escápula si molesta el hombro.",
+   "contraindicaciones": "Banca/silla no fija = riesgo de caída: usar solo si está estable y contra la pared. Por verificar la estabilidad de la banca del comedor antes de cargar.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "Puente en el suelo con mochila con peso sobre la cadera.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=gGsGaDG5htM",
+     "titulo": "Hip thrust en banco (Bench Hip Thrust)",
+     "canal": "Harbiz",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=j59jWsUbl8A",
+     "titulo": "Exercise Tutorial: Bodyweight Hip Thrust On Bench",
+     "canal": "Travis Tarrant",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [],
+   "banda": "Opcional: banda de lazo de 22 kg sobre las rodillas, empujando hacia afuera durante la subida."
+  },
+  {
+   "id": "one-arm-row",
+   "nombre": "Remo a una mano con mancuerna",
+   "categoria": "fuerza",
+   "region": "espalda (dorsal ancho, romboides), bíceps",
+   "tipo": "fuerza",
+   "equipo": [
+    "mancuerna",
+    "silla o banca"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 12,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 60
+   },
+   "indicaciones": [
+    "Mano y rodilla del mismo lado apoyadas en una banca o silla firme; espalda paralela al suelo y neutra.",
+    "Brazo libre extendido hacia el suelo con la mancuerna, hombro lejos de la oreja.",
+    "Primero lleva la escápula atrás, luego tira del codo hacia la cadera.",
+    "Codo cerca del cuerpo (separado ≤30° del costado): la mano sube hacia la cadera. No pases el codo muy por detrás del tronco.",
+    "Baja lento hasta estirar el brazo completo."
+   ],
+   "errores_comunes": [
+    "Encoger el hombro hacia la oreja.",
+    "Girar el tronco para subir el peso.",
+    "Llevar el codo muy por detrás del cuerpo forzando el frente del hombro."
+   ],
+   "respiracion": "Exhala al tirar, inhala al bajar.",
+   "regresion": "Remo con banda elástica de pie, anclada a la altura del pecho.",
+   "progresion": "Más peso por doble progresión; pausa de 1 s con la escápula apretada.",
+   "precaucion_hombro": true,
+   "nota_hombro": "Recorrido sin dolor; el codo termina junto al tronco (no hiperextender el hombro). Subir carga más lento que en piernas.",
+   "contraindicaciones": "Dolor en el frente del hombro al final del recorrido: acortar el rango.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "Bidón o mochila con peso; apoyo en una mesa firme.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=2-MNPKxwfcE",
+     "titulo": "Remo con mancuerna a una mano en banco: cómo hacerlo BIEN",
+     "canal": "Vitar Club",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ryhxLQUn-cQ",
+     "titulo": "Remo con mancuerna a una mano: técnica paso a paso",
+     "canal": "BuhoSalud",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [],
+   "banda": "Alternativa con banda de 15 kg (Corength o Domyos): pisada bajo el pie o anclada a la altura del pecho. Cuando las 12 repeticiones sean fáciles, sube a 25 kg. El kg marcado es la tensión aproximada al estirarla; con la banda más corta, la tensión sube."
+  },
+  {
+   "id": "step-up",
+   "nombre": "Subida al cajón (step-up)",
+   "categoria": "fuerza",
+   "region": "piernas (cuádriceps, glúteos), unilateral",
+   "tipo": "fuerza",
+   "equipo": [
+    "silla o banca",
+    "mancuernas"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 10,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 60
+   },
+   "indicaciones": [
+    "Superficie firme y antideslizante, altura a la rodilla o menor.",
+    "Pie completo sobre el escalón.",
+    "Sube empujando con la pierna de arriba, sin impulsarte con la de abajo.",
+    "Baja controlado con la misma pierna de trabajo."
+   ],
+   "errores_comunes": [
+    "Impulsarse con el pie de abajo.",
+    "Rodilla que se va hacia adentro.",
+    "Escalón inestable o demasiado alto."
+   ],
+   "respiracion": "Exhala al subir, inhala al bajar.",
+   "regresion": "Escalón más bajo (un peldaño de escalera) y sin peso, con apoyo de una mano.",
+   "progresion": "Mancuernas a los costados; luego bajada lenta de 3 s.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Mancuernas a los costados sin encoger hombros.",
+   "contraindicaciones": "Problemas de equilibrio: hacerlo junto a una pared. No usar silla con ruedas o plegable.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "Peldaño de escalera.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=E88WpLYnnSk",
+     "titulo": "Step up con MANCUERNAS: cómo subir al cajón con buena técnica",
+     "canal": "Vitar Club",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qXQDZOrc7TQ",
+     "titulo": "How to Do the Dumbbell Box Step-Up Correctly | Cómo hacer la subida al cajón con mancuernas",
+     "canal": "Santiago Tobon",
+     "idioma": "es/en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "calf-raise-unilateral",
+   "nombre": "Elevación de talón a una pierna",
+   "categoria": "fuerza",
+   "region": "pantorrilla (gemelos, sóleo)",
+   "tipo": "fuerza",
+   "equipo": [
+    "mancuerna"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 15,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 45
+   },
+   "indicaciones": [
+    "De pie en el borde de un peldaño, apoyado con una mano en la pared.",
+    "Baja el talón por debajo del escalón de forma controlada.",
+    "Sube lo más alto posible sobre la punta del pie, pausa 1 s.",
+    "Rodilla extendida (gemelo); repetir con rodilla flectada para sóleo."
+   ],
+   "errores_comunes": [
+    "Rebotar abajo.",
+    "Recorrido corto.",
+    "Peso cargado hacia el borde externo del pie."
+   ],
+   "respiracion": "Exhala al subir, inhala al bajar.",
+   "regresion": "Ambas piernas en el suelo plano.",
+   "progresion": "Mancuerna en la mano del lado que trabaja; bajada de 3 s.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Sin carga relevante sobre el hombro.",
+   "contraindicaciones": "Tendinopatía aquiliana irritada: evitar bajar por debajo del escalón al inicio.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "Peldaño de escalera.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=MgYx0JJ_B1o",
+     "titulo": "Elevaciones de talones (gemelos) con mancuerna, a una pierna - ejercicios de piernas",
+     "canal": "Rodrigo Bermejo Trainer",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1M8FJIyHk_8",
+     "titulo": "Gemelo Parado, una Pierna - Single-Leg Standing Calf Raise",
+     "canal": "Emiliano Salas Porta",
+     "idioma": "es/en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "prone-back-extension",
+   "nombre": "Extensión de espalda prono",
+   "categoria": "fuerza",
+   "region": "erectores espinales, glúteos",
+   "tipo": "fuerza",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 10,
+    "segundos": null,
+    "por_lado": false,
+    "descanso_s": 45
+   },
+   "indicaciones": [
+    "Boca abajo, brazos a los costados con palmas hacia el muslo.",
+    "Mira el suelo, mentón levemente recogido.",
+    "Eleva el pecho pocos centímetros apretando los glúteos.",
+    "Pausa 2 s arriba y baja lento."
+   ],
+   "errores_comunes": [
+    "Subir demasiado y comprimir la zona lumbar.",
+    "Echar la cabeza atrás.",
+    "Hacerlo con impulso."
+   ],
+   "respiracion": "Exhala al subir, inhala al bajar.",
+   "regresion": "Solo elevar el pecho 2-3 cm, o elevar piernas alternas.",
+   "progresion": "Pausa de 5 s; luego brazos en 'W' (sin llevarlos por encima de la cabeza).",
+   "precaucion_hombro": false,
+   "nota_hombro": "Mantener brazos a los costados; la versión con brazos extendidos sobre la cabeza no se usa por el antecedente de hombro.",
+   "contraindicaciones": "Lumbalgia aguda: omitir.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=cteeq_bnpFQ",
+     "titulo": "Extensión lumbar Superman | Superman back extension",
+     "canal": "Trainer Alex León",
+     "idioma": "es/en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=sRF20-9Db50",
+     "titulo": "Extensión lumbar en el suelo (SUPERMAN)",
+     "canal": "Rodrigo Blas",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "ytw",
+   "nombre": "Y-T-W prono",
+   "categoria": "fuerza",
+   "region": "parte alta de la espalda, trapecio medio-inferior, manguito",
+   "tipo": "fuerza",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 8,
+    "segundos": null,
+    "por_lado": false,
+    "descanso_s": 45
+   },
+   "indicaciones": [
+    "Boca abajo en el suelo o con el pecho apoyado en una banca inclinada; mentón recogido.",
+    "T: brazos abiertos a 90° con pulgares arriba; junta las escápulas y eleva los brazos pocos cm.",
+    "W: codos flectados junto al cuerpo; lleva codos atrás y abajo.",
+    "Y: brazos en diagonal (unos 120-135°), pulgares arriba; solo si es indoloro.",
+    "Cada letra = 1 rep; movimiento lento, pausa 2 s."
+   ],
+   "errores_comunes": [
+    "Encoger los hombros hacia las orejas.",
+    "Arquear la espalda baja para subir más.",
+    "Usar peso antes de dominar la técnica."
+   ],
+   "respiracion": "Exhala al elevar, inhala al bajar.",
+   "regresion": "Solo T y W, sin peso; recorrido corto.",
+   "progresion": "Sin peso al inicio. Tu mancuerna más liviana (la barra sola, ≈1,5 kg) es más pesada que lo indicado: usa botellas de 0,5 L para T y W; la Y sin peso.",
+   "precaucion_hombro": true,
+   "nota_hombro": "La posición Y es cercana a 'por encima de la cabeza': hacerla sin carga y en rango indoloro; si molesta, reemplazarla por una segunda serie de T.",
+   "contraindicaciones": "Dolor de hombro >3/10 durante o después: suspender la Y.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=VkQ_wtU6foo",
+     "titulo": "Prone Shoulder Exercises (I's, T's, Y's, & ILY's)",
+     "canal": "Black Bear Physical Therapy",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ZpZEQ2JCXyc",
+     "titulo": "Prone YTW",
+     "canal": "Robert Dobai",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [],
+   "banda": "Cuando T y W sean indoloras, puedes usar una banda de 5 kg sostenida al ancho de los hombros, abriendo hacia afuera. No la uses en la Y. Si molesta, vuelve a hacerlo sin banda."
+  },
+  {
+   "id": "plank",
+   "nombre": "Plancha frontal",
+   "categoria": "core",
+   "region": "core (anterior), cintura escapular",
+   "tipo": "estatico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 3,
+    "reps": null,
+    "segundos": 20,
+    "por_lado": false,
+    "descanso_s": 30
+   },
+   "indicaciones": [
+    "Antebrazos en el suelo, codos bajo los hombros.",
+    "Cuerpo en línea de cabeza a talones; glúteos y abdomen apretados.",
+    "Empuja el suelo con los antebrazos (escápulas separadas, no hundidas).",
+    "Mira el suelo, cuello neutro.",
+    "Dura 20-30 s o hasta que la técnica falle; si cuesta, 10 s × 3-5 repeticiones."
+   ],
+   "errores_comunes": [
+    "Caída de cadera (lumbar hundida).",
+    "Cadera muy alta.",
+    "Contener la respiración."
+   ],
+   "respiracion": "Respiración corta y continua, sin soltar el abdomen.",
+   "regresion": "Plancha con rodillas en el suelo o manos apoyadas en una mesa (inclinada).",
+   "progresion": "Aumentar a 30-45 s; luego levantar un pie alternado 2 s.",
+   "precaucion_hombro": true,
+   "nota_hombro": "Carga de peso sobre ambos hombros. Empezar en apoyo de rodillas o inclinado si hay molestia.",
+   "contraindicaciones": "Dolor de hombro o lumbar durante la plancha: usar regresión.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=60mw8lzhxU4",
+     "titulo": "Cómo realizar la PLANCHA ABDOMINAL. MEJORA TU TÉCNICA, AUMENTA LA INTENSIDAD y evita ERRORES.",
+     "canal": "DFSportrainer Entrenamiento",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xeVZvvzHaw0",
+     "titulo": "Plancha - Cómo hacerla correctamente y errores más frecuentes",
+     "canal": "Pau's Secrets",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "side-plank",
+   "nombre": "Plancha lateral",
+   "categoria": "core",
+   "region": "core lateral (oblicuos, cuadrado lumbar), glúteo medio",
+   "tipo": "estatico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 20,
+    "por_lado": true,
+    "descanso_s": 30
+   },
+   "indicaciones": [
+    "Codo bajo el hombro, antebrazo apoyado.",
+    "Rodillas flectadas (regresión) o piernas extendidas apiladas.",
+    "Eleva la cadera hasta alinear cabeza, cadera y pies.",
+    "Empuja el suelo con el antebrazo: hombro lejos de la oreja.",
+    "Si 20 s se hacen largos, haz 10 s × 3-5 repeticiones por lado. El hombro de apoyo trabaja de verdad: empieza con las rodillas apoyadas."
+   ],
+   "errores_comunes": [
+    "Cadera que cae o se va hacia atrás.",
+    "Hundirse en el hombro de apoyo.",
+    "Rotar el tronco hacia el suelo."
+   ],
+   "respiracion": "Respiración continua y controlada.",
+   "regresion": "Con rodillas apoyadas, o de pie apoyando el antebrazo en la pared.",
+   "progresion": "Piernas extendidas 30-40 s; luego elevar la pierna de arriba.",
+   "precaucion_hombro": true,
+   "nota_hombro": "Todo el peso cae sobre un hombro. Empezar con rodillas apoyadas o versión en la pared; suspender si hay dolor en el hombro de apoyo.",
+   "contraindicaciones": "Dolor de hombro en el lado de apoyo: versión en la pared.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=kyOeSuh7LLo",
+     "titulo": "PLANCHA LATERAL: TÉCNICA CORRECTA y core fuerte (sin dolor)",
+     "canal": "Vitar Club",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=zfiOU4yxLKo",
+     "titulo": "Cómo hacer la Plancha Lateral",
+     "canal": "Gabriel Pieren - ES",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "bird-dog",
+   "nombre": "Bird-dog (cuadrupedia con brazo y pierna)",
+   "categoria": "core",
+   "region": "core, extensores de espalda, glúteos",
+   "tipo": "fuerza",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 8,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 30
+   },
+   "indicaciones": [
+    "En cuatro apoyos: manos bajo hombros, rodillas bajo caderas.",
+    "Extiende el brazo y la pierna contraria lentamente, sin rotar la pelvis.",
+    "Brazo a la altura del hombro como máximo, pulgar arriba.",
+    "Pausa 2-3 s y vuelve sin apoyar del todo."
+   ],
+   "errores_comunes": [
+    "Arquear la espalda baja al extender la pierna.",
+    "Rotar la cadera hacia el lado de la pierna.",
+    "Hacerlo rápido."
+   ],
+   "respiracion": "Exhala al extender, inhala al volver.",
+   "regresion": "Solo pierna o solo brazo.",
+   "progresion": "Pausa de 5 s; luego tocar codo con rodilla bajo el cuerpo entre reps.",
+   "precaucion_hombro": true,
+   "nota_hombro": "Elevar el brazo solo hasta la altura del hombro; si molesta, hacer solo la pierna.",
+   "contraindicaciones": "Dolor de muñeca: apoyar en puños o sobre los antebrazos.",
+   "momento": [
+    "fuerza",
+    "antes"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=6PeUOJ3tMEA",
+     "titulo": "BIRD DOG o Perro-Pájaro: ejercicio de entrenamiento abdominal para mantener una Espalda Sana",
+     "canal": "OrbisHealth",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=my0UbQW4Zco",
+     "titulo": "Bird Dog Exercises - Nail Great Technique and Variations",
+     "canal": "FMS",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "dead-bug",
+   "nombre": "Dead bug (bicho muerto)",
+   "categoria": "core",
+   "region": "core anterior, control lumbo-pélvico",
+   "tipo": "fuerza",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 8,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 30
+   },
+   "indicaciones": [
+    "Boca arriba, caderas y rodillas a 90°, brazos hacia el techo.",
+    "Zona lumbar suavemente pegada al suelo durante todo el ejercicio.",
+    "Extiende lentamente una pierna (y el brazo contrario si es indoloro) hasta justo antes de que la espalda se despegue.",
+    "Vuelve al centro y alterna."
+   ],
+   "errores_comunes": [
+    "Despegar la zona lumbar del suelo.",
+    "Ir demasiado rápido.",
+    "Contener la respiración."
+   ],
+   "respiracion": "Exhala lento al extender, inhala al volver.",
+   "regresion": "Solo piernas (deslizar el talón por el suelo), brazos quietos hacia el techo.",
+   "progresion": "Sostener una banda o mancuerna liviana con los brazos hacia el techo (sin llevarla sobre la cabeza).",
+   "precaucion_hombro": true,
+   "nota_hombro": "El brazo que baja por detrás de la cabeza se lleva solo hasta donde sea indoloro; alternativa segura: brazos fijos hacia el techo.",
+   "contraindicaciones": "Diástasis abdominal o dolor lumbar: regresión con piernas solamente.",
+   "momento": [
+    "fuerza",
+    "antes"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=HN3wyEcYC2g",
+     "titulo": "Cómo hacer el Dead Bug",
+     "canal": "Estudio Training",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=v6hakPkSQYk",
+     "titulo": "How to Do a Dead Bug | Core Stability Exercise",
+     "canal": "Balanced Bodywork NYC",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "pallof-press",
+   "nombre": "Pallof press (antirrotación)",
+   "categoria": "core",
+   "region": "core antirrotacional, oblicuos",
+   "tipo": "fuerza",
+   "equipo": [
+    "banda elástica"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 10,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 45
+   },
+   "indicaciones": [
+    "Banda anclada a la altura del pecho, de lado al anclaje.",
+    "Sujeta la banda con ambas manos en el esternón; pies al ancho de hombros, rodillas suaves.",
+    "Empuja las manos al frente hasta extender los brazos sin dejar que el tronco gire.",
+    "Pausa 2 s y vuelve al pecho."
+   ],
+   "errores_comunes": [
+    "Dejar que el tronco rote hacia el anclaje.",
+    "Encoger hombros.",
+    "Arquear la espalda."
+   ],
+   "respiracion": "Exhala al extender los brazos, inhala al volver.",
+   "regresion": "Más cerca del anclaje (menos tensión) o de rodillas.",
+   "progresion": "Alejarse del anclaje, pausa de 5 s o postura en semi-arrodillado.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Brazos a la altura del pecho, nunca sobre la cabeza; carga baja sobre el hombro.",
+   "contraindicaciones": "Ninguna específica.",
+   "momento": [
+    "fuerza"
+   ],
+   "alternativa_en_casa": "Banda anclada a una puerta cerrada o mueble pesado.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=qrjDv2wGL4I",
+     "titulo": "PRESS PALLOF con goma o banda: cómo HACERLO BIEN paso a paso",
+     "canal": "Vitar Club",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=6FC7DsakYG8",
+     "titulo": "HOW TO DO A PALLOF PRESS WITH A RESISTANCE BAND",
+     "canal": "Tiana Pollari",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [],
+   "banda": "Empieza con banda de 15 kg anclada a la altura del pecho. Si el hombro molesta, usa la de 5 kg. Progresión: 25 kg."
+  },
+  {
+   "id": "chin-tuck-isometric",
+   "nombre": "Retracción cervical (chin tuck) isométrica",
+   "categoria": "movilidad",
+   "region": "cuello (flexores profundos)",
+   "tipo": "fuerza",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": 8,
+    "segundos": 5,
+    "por_lado": false,
+    "descanso_s": 20
+   },
+   "indicaciones": [
+    "Sentado o de pie, espalda alta erguida.",
+    "Desliza el mentón hacia atrás como haciendo 'papada', sin bajar la cabeza.",
+    "Mantén 5 s con tensión suave en la nuca.",
+    "Relaja y repite."
+   ],
+   "errores_comunes": [
+    "Inclinar la cabeza hacia abajo en lugar de retraerla.",
+    "Apretar los dientes o la mandíbula.",
+    "Fuerza excesiva."
+   ],
+   "respiracion": "Respiración normal durante la contracción.",
+   "regresion": "Hacerlo acostado boca arriba con la cabeza apoyada.",
+   "progresion": "Contra una pared (nuca hacia la pared) o con presión suave de la mano en la frente; 10 s.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Sin carga relevante sobre el hombro.",
+   "contraindicaciones": "Mareo, hormigueo en brazos o debilidad de cuello: suspender y consultar.",
+   "momento": [
+    "antes",
+    "despues",
+    "ruta"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=RuuaGAnbhtE",
+     "titulo": "Isometric neck retraction",
+     "canal": "Rehab My Patient",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=tQYo15dpKdM",
+     "titulo": "Chin Tucks (Cervical Retractions)",
+     "canal": "Action Chiropractic and Sports Injury Center",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "cat-camel",
+   "nombre": "Gato-camello",
+   "categoria": "movilidad",
+   "region": "columna (lumbar y torácica)",
+   "tipo": "dinamico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 1,
+    "reps": 8,
+    "segundos": null,
+    "por_lado": false,
+    "descanso_s": 0
+   },
+   "indicaciones": [
+    "En cuatro apoyos, manos bajo hombros, rodillas bajo caderas.",
+    "Redondea la espalda de abajo hacia arriba, mirando al ombligo.",
+    "Luego arquea suavemente, llevando el pecho adelante.",
+    "Es un ejercicio de movimiento, no de estiramiento: 5-8 ciclos, 2-3 s en cada extremo, rango cómodo."
+   ],
+   "errores_comunes": [
+    "Forzar el arco lumbar.",
+    "Moverse solo desde el cuello.",
+    "Ir rápido."
+   ],
+   "respiracion": "Exhala al redondear, inhala al arquear.",
+   "regresion": "Sentado en una silla con manos en las rodillas.",
+   "progresion": "Pausar 2 s en cada extremo.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Peso en las manos bajo; si molesta el hombro, hacer la versión sentada.",
+   "contraindicaciones": "Dolor lumbar agudo: rango pequeño.",
+   "momento": [
+    "antes",
+    "despues"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=phzYLMOBxjc",
+     "titulo": "Ejercicio gato camello",
+     "canal": "AD Fisioterapia Valencia",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=EeGZCFmRGQQ",
+     "titulo": "Cómo hacer el Gato - Camello",
+     "canal": "Estudio Training",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "thoracic-rotation",
+   "nombre": "Rotación torácica (libro abierto)",
+   "categoria": "movilidad",
+   "region": "columna torácica, pecho",
+   "tipo": "dinamico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 1,
+    "reps": 6,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 0
+   },
+   "indicaciones": [
+    "En cuatro apoyos: manos bajo los hombros, rodillas bajo las caderas. Las caderas no se mueven.",
+    "Una mano detrás de la cabeza; la otra firme en el suelo.",
+    "Gira el pecho hacia el techo siguiendo el codo con la mirada, hasta ≈40° (rango normal de la columna torácica).",
+    "Mantén 2-3 s y vuelve; 5-8 repeticiones por lado."
+   ],
+   "errores_comunes": [
+    "Girar la pelvis o mover las caderas (rota la lumbar en vez de la torácica).",
+    "Forzar el rango más allá de lo cómodo.",
+    "Ir rápido."
+   ],
+   "respiracion": "Exhala al abrir, inhala al volver.",
+   "regresion": "Mano en el pecho en vez de brazo extendido; o versión sentado con brazos cruzados.",
+   "progresion": "Pausa 3 s al final del giro.",
+   "precaucion_hombro": true,
+   "nota_hombro": "El brazo que se abre queda en abducción horizontal; mantener el codo algo flectado y el brazo bajo (no por encima del hombro). Llevar al suelo solo si es indoloro.",
+   "contraindicaciones": "Dolor de hombro al abrir: usar mano en el pecho.",
+   "momento": [
+    "antes",
+    "despues"
+   ],
+   "alternativa_en_casa": "Versión sentado en una silla.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=IMirvX4trqE",
+     "titulo": "ROTACIÓN TORÁCICA EN CUADRUPEDIA (QUADRUPED THORACIC ROTATION)",
+     "canal": "Elévate",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5kwx1UU5exI",
+     "titulo": "Rotaciones torácicas en cuadrupedia",
+     "canal": "Instituto de Entrenamiento Personal",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "wall-slide",
+   "nombre": "Deslizamiento en pared (wall slide)",
+   "categoria": "movilidad",
+   "region": "hombro (control escapular), torácica",
+   "tipo": "dinamico",
+   "equipo": [
+    "pared"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 1,
+    "reps": 8,
+    "segundos": null,
+    "por_lado": false,
+    "descanso_s": 0
+   },
+   "indicaciones": [
+    "De frente a la pared, antebrazos apoyados en ella, codos a la altura del hombro.",
+    "Desliza los antebrazos hacia arriba manteniendo las escápulas abajo.",
+    "Sube solo hasta donde no haya dolor ni hombros encogidos.",
+    "Vuelve lento a la posición inicial."
+   ],
+   "errores_comunes": [
+    "Encoger los hombros al subir.",
+    "Arquear la zona lumbar.",
+    "Forzar el rango final."
+   ],
+   "respiracion": "Exhala al subir, inhala al bajar.",
+   "regresion": "Subir solo hasta la altura de los ojos.",
+   "progresion": "Banda elástica alrededor de las muñecas (tensión suave hacia afuera).",
+   "precaucion_hombro": true,
+   "nota_hombro": "Movimiento hacia arriba sin carga: rango estrictamente indoloro. Se usa la variante frontal (antebrazos a la pared), no la de espalda a la pared con rotación externa.",
+   "contraindicaciones": "Dolor de hombro o pinzamiento al subir: limitar el rango.",
+   "momento": [
+    "antes",
+    "fuerza"
+   ],
+   "alternativa_en_casa": "Cualquier pared lisa.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=SRrshDCecHY",
+     "titulo": "Serratus Wall Slide Exercises",
+     "canal": "PhysioExercise",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=3ig-noFviHk",
+     "titulo": "Serratus Wall Slides With Foam Roller (TFA)",
+     "canal": "The Fitness Academy",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [],
+   "banda": "Banda de 5 kg alrededor de las muñecas, con tensión suave hacia afuera."
+  },
+  {
+   "id": "leg-swings",
+   "nombre": "Balanceo de piernas",
+   "categoria": "movilidad",
+   "region": "cadera (flexores, isquiotibiales, aductores)",
+   "tipo": "dinamico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 1,
+    "reps": 10,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 0
+   },
+   "indicaciones": [
+    "De pie con una mano en una pared o la bicicleta.",
+    "Balancea la pierna adelante-atrás con amplitud creciente.",
+    "Luego lateral, cruzando por delante del cuerpo.",
+    "Tronco quieto; el movimiento sale de la cadera."
+   ],
+   "errores_comunes": [
+    "Balancear con violencia desde el inicio.",
+    "Arquear la espalda al llevar la pierna atrás.",
+    "Inclinar el tronco."
+   ],
+   "respiracion": "Respiración natural y rítmica.",
+   "regresion": "Amplitud corta.",
+   "progresion": "Más amplitud y ritmo, sin dolor.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Sin carga relevante sobre el hombro.",
+   "contraindicaciones": "Lesión aguda de isquiotibial o aductor: omitir.",
+   "momento": [
+    "antes"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=nJxfSzASuCA",
+     "titulo": "Cómo hacer el balanceo de piernas",
+     "canal": "Estudio Training",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KJKoCnhMrYQ",
+     "titulo": "FORWARD LEG SWING / BALANCEO FRONTAL DE PIERNA",
+     "canal": "Coach Juanky",
+     "idioma": "es/en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "hip-circles",
+   "nombre": "Círculos de cadera",
+   "categoria": "movilidad",
+   "region": "cadera",
+   "tipo": "dinamico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 1,
+    "reps": 8,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 0
+   },
+   "indicaciones": [
+    "De pie con apoyo, eleva la rodilla a la altura de la cadera.",
+    "Lleva la rodilla hacia afuera y luego abajo dibujando un círculo grande.",
+    "Repite en sentido inverso.",
+    "Pelvis estable, tronco erguido."
+   ],
+   "errores_comunes": [
+    "Círculos pequeños sin control.",
+    "Inclinar el tronco.",
+    "Compensar con la columna."
+   ],
+   "respiracion": "Respiración natural.",
+   "regresion": "En cuatro apoyos (hidrante con círculo).",
+   "progresion": "Sin apoyo de la mano para sumar equilibrio.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Sin carga relevante sobre el hombro.",
+   "contraindicaciones": "Dolor inguinal agudo: omitir.",
+   "momento": [
+    "antes",
+    "despues"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=vK5p7UP9E2M",
+     "titulo": "Círculos de cadera",
+     "canal": "Northwest Paterna",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KscLsoOQW68",
+     "titulo": "Quadruped Hip Circles | Hip Mobility & Fire Hydrant Exercise Variations",
+     "canal": "Chris Liddle: Fitness, Growth, and Skills",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "90-90-hip",
+   "nombre": "Movilidad de cadera 90-90",
+   "categoria": "movilidad",
+   "region": "cadera (rotación interna y externa)",
+   "tipo": "dinamico",
+   "equipo": [],
+   "nivel": "intermedio",
+   "dosis_defecto": {
+    "series": 1,
+    "reps": 6,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 0
+   },
+   "indicaciones": [
+    "Sentado en el suelo, una pierna delante y otra al costado, ambas rodillas a 90°.",
+    "Tronco erguido; manos atrás como apoyo si hace falta.",
+    "Gira las rodillas al otro lado (cambiando la posición) en forma lenta.",
+    "Opcional: inclinar el tronco sobre la pierna delantera 20-30 s (variante estática)."
+   ],
+   "errores_comunes": [
+    "Redondear la espalda.",
+    "Forzar la rodilla trasera al suelo.",
+    "Hacerlo con dolor de rodilla."
+   ],
+   "respiracion": "Exhala al girar, inhala en el centro.",
+   "regresion": "Manos apoyadas atrás y rango corto; o sentado en un cojín.",
+   "progresion": "Sin manos y con pausa de inclinación.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Si se usan las manos de apoyo atrás, no colgar del hombro: mantener el peso en la cadera.",
+   "contraindicaciones": "Dolor de rodilla en la rotación interna: reducir el ángulo.",
+   "momento": [
+    "antes",
+    "despues"
+   ],
+   "alternativa_en_casa": "Cojín bajo la cadera.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Q9nsLkpokn4",
+     "titulo": "MOVILIDAD DE CADERA 90-90",
+     "canal": "Tomy Medina",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xMVAvIlwR30",
+     "titulo": "Movilidad de Cadera 90/90 con manos apoyadas - Hip Mobility 90 90",
+     "canal": "Matias Palarino",
+     "idioma": "es/en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "median-nerve-glide",
+   "nombre": "Deslizamiento del nervio mediano",
+   "categoria": "movilidad",
+   "region": "brazo, muñeca, mano (nervio mediano)",
+   "tipo": "dinamico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 1,
+    "reps": 10,
+    "segundos": null,
+    "por_lado": true,
+    "descanso_s": 0
+   },
+   "indicaciones": [
+    "De pie, brazo al costado con el codo flectado y la palma hacia arriba.",
+    "Abre el brazo al costado por debajo de la altura del hombro (≈45-60°).",
+    "Extiende el codo y la muñeca mientras inclinas la cabeza hacia el mismo lado (desliza: un extremo tensa, el otro afloja).",
+    "Vuelve flexionando codo y muñeca e inclinando la cabeza hacia el otro lado."
+   ],
+   "errores_comunes": [
+    "Mantener la tensión sostenida (se busca deslizar, no estirar).",
+    "Llevar el brazo por sobre el hombro.",
+    "Provocar hormigueo."
+   ],
+   "respiracion": "Respiración tranquila y continua.",
+   "regresion": "Solo movimiento de muñeca y dedos con el codo flectado.",
+   "progresion": "Mayor amplitud de codo, siempre sin síntomas.",
+   "precaucion_hombro": true,
+   "nota_hombro": "Brazo abierto solo hasta 45-60°, sin rotación externa forzada.",
+   "contraindicaciones": "Si aparece hormigueo que persiste tras terminar, suspender. Hormigueo persistente en manos = consultar (ver alertas). Técnica y dosis exacta: por verificar con kinesiólogo.",
+   "momento": [
+    "despues",
+    "ruta"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=BUgLgx8s3AU",
+     "titulo": "How to Do Median Nerve Glide Exercises | 60 Seconds | MedBridge",
+     "canal": "Medbridge",
+     "idioma": "en",
+     "duracion_aprox": "~1 min según título; por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=VEUjjuWdr1M",
+     "titulo": "Nº 301. Movilización del nervio mediano y maniobras de deslizamiento.",
+     "canal": "Fisioterapia y Osteopatía Ibiza",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "hip-flexor-stretch",
+   "nombre": "Elongación de flexores de cadera (semi-arrodillado)",
+   "categoria": "elongacion",
+   "region": "flexores de cadera (psoas, recto femoral)",
+   "tipo": "estatico",
+   "equipo": [
+    "toalla o cojín"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 30,
+    "por_lado": true,
+    "descanso_s": 10
+   },
+   "indicaciones": [
+    "Semi-arrodillado, rodilla trasera sobre un cojín.",
+    "Mete la pelvis (retroversión) y aprieta el glúteo del lado trasero.",
+    "Desplaza la cadera levemente adelante sin arquear la espalda.",
+    "Intensidad 3-4/10."
+   ],
+   "errores_comunes": [
+    "Arquear la zona lumbar en lugar de estirar la cadera.",
+    "Adelantar demasiado la rodilla delantera.",
+    "Rebotar."
+   ],
+   "respiracion": "Respiración lenta; exhala para relajar la tensión.",
+   "regresion": "De pie en zancada corta con apoyo en la pared (versión en ruta).",
+   "progresion": "Elevar el brazo del lado trasero hasta la altura del hombro o tomar el pie trasero (recto femoral).",
+   "precaucion_hombro": false,
+   "nota_hombro": "Si se eleva el brazo, no pasar de la altura del hombro.",
+   "contraindicaciones": "Dolor de rodilla apoyada: más acolchado o versión de pie.",
+   "momento": [
+    "despues",
+    "ruta"
+   ],
+   "alternativa_en_casa": "Cojín o toalla doblada bajo la rodilla.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=NeqMDcAFw_o",
+     "titulo": "Estiramientos del músculo psoas ilíaco. De pie y tumbado - FisioClinics Palma de Mallorca",
+     "canal": "FisioClinics Palma",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=PVfF7TT9djk",
+     "titulo": "Estiramiento Psoas. Ideal para problemas de cadera y lumbares.",
+     "canal": "Fisioterapia & Osteopatía Fuencarral",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "hamstring-towel",
+   "nombre": "Elongación de isquiotibiales con toalla",
+   "categoria": "elongacion",
+   "region": "isquiotibiales, pantorrilla",
+   "tipo": "estatico",
+   "equipo": [
+    "toalla o banda elástica"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 30,
+    "por_lado": true,
+    "descanso_s": 10
+   },
+   "indicaciones": [
+    "Acostado boca arriba, toalla alrededor de la planta del pie.",
+    "Eleva la pierna con la rodilla casi extendida; la otra pierna flectada o estirada en el suelo.",
+    "Espalda baja y pelvis apoyadas.",
+    "Intensidad 3-4/10 en la parte posterior del muslo.",
+    "Mantén 30 s por pierna (60 s no mejora en adultos jóvenes); repite 2-3 veces."
+   ],
+   "errores_comunes": [
+    "Despegar la pelvis.",
+    "Tirar con fuerza de los brazos y hombros.",
+    "Bloquear la rodilla con dolor detrás de ella."
+   ],
+   "respiracion": "Respiración lenta y profunda.",
+   "regresion": "Rodilla más flectada.",
+   "progresion": "Mayor elevación manteniendo la pelvis.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Brazos relajados, codos cerca del cuerpo; la toalla larga evita tirar con los hombros.",
+   "contraindicaciones": "Dolor irradiado o hormigueo hacia el pie: suspender (posible tensión neural).",
+   "momento": [
+    "despues"
+   ],
+   "alternativa_en_casa": "Cinturón o polera enrollada.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=yvHdhOzsL-4",
+     "titulo": "10. Estiramiento de isquiotibiales",
+     "canal": "OSI Araba ESI",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=W538T-Sa6pU",
+     "titulo": "Estiramiento de isquiotibiales con Banda Elástica",
+     "canal": "PILATES10 ACADEMY",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [],
+   "banda": "Con banda tipo Pilates de 3 a 5 kg, o la de 5 kg, en lugar de la toalla: es más cómoda para sostener la pierna."
+  },
+  {
+   "id": "chest-opening-low",
+   "nombre": "Apertura de pecho con brazo bajo",
+   "categoria": "elongacion",
+   "region": "pecho (pectoral mayor y menor), hombro anterior",
+   "tipo": "estatico",
+   "equipo": [
+    "pared o marco de puerta"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 30,
+    "por_lado": true,
+    "descanso_s": 10
+   },
+   "indicaciones": [
+    "Antebrazo apoyado en un marco de puerta con el brazo bajo (45-60° de abducción, codo bajo el hombro).",
+    "Da medio paso adelante y gira suavemente el pecho al lado contrario.",
+    "Intensidad 3-4/10; tensión en el pecho, no dolor en el hombro.",
+    "Hombro abajo y atrás, sin encoger."
+   ],
+   "errores_comunes": [
+    "Brazo a 90° o más (posición de riesgo para el hombro).",
+    "Forzar la rotación externa.",
+    "Avanzar el cuerpo con brusquedad."
+   ],
+   "respiracion": "Respiración lenta; en cada exhalación relajar sin aumentar el rango.",
+   "regresion": "Ambas manos detrás de la cadera con hombros atrás (sin carga) o acostado sobre una toalla enrollada a lo largo de la columna.",
+   "progresion": "Mayor duración (meta ≥5 min/semana), no mayor ángulo de brazo.",
+   "precaucion_hombro": true,
+   "nota_hombro": "Brazo bajo a 45-60°: no subir a 90° ni a 'posición de candelabro'. Intensidad máxima 3-4/10. Suspender si aparece dolor en el frente del hombro.",
+   "contraindicaciones": "Inestabilidad de hombro conocida: consultar antes.",
+   "momento": [
+    "despues",
+    "ruta"
+   ],
+   "alternativa_en_casa": "Marco de puerta o esquina de pared.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=ZXgkMIvXJ3E",
+     "titulo": "6. Estiramiento de la musculatura pectoral",
+     "canal": "OSI Araba ESI",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=D1W8Zkk68WE",
+     "titulo": "Estiramiento PECHO puerta",
+     "canal": "Gimnasio Grandmontagne",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "figure-4",
+   "nombre": "Elongación figura 4 (glúteo/piriforme)",
+   "categoria": "elongacion",
+   "region": "glúteos, rotadores de cadera",
+   "tipo": "estatico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 30,
+    "por_lado": true,
+    "descanso_s": 10
+   },
+   "indicaciones": [
+    "Acostado boca arriba, tobillo sobre la rodilla contraria.",
+    "Toma el muslo de la pierna de apoyo y acércalo al pecho.",
+    "Mantén la cabeza y los hombros en el suelo.",
+    "Intensidad 3-4/10 en el glúteo."
+   ],
+   "errores_comunes": [
+    "Tirar con los hombros despegando la cabeza.",
+    "Dolor en la rodilla cruzada.",
+    "Contener la respiración."
+   ],
+   "respiracion": "Respiración lenta.",
+   "regresion": "Pie de apoyo en el suelo o sentado en una silla con el tobillo sobre la rodilla.",
+   "progresion": "Acercar más la pierna o inclinar el tronco (versión en silla).",
+   "precaucion_hombro": false,
+   "nota_hombro": "Si tomar el muslo molesta el hombro, usar una toalla o la versión en silla.",
+   "contraindicaciones": "Dolor de rodilla: reducir el cruce. Prótesis de cadera: consultar.",
+   "momento": [
+    "despues"
+   ],
+   "alternativa_en_casa": "Versión sentada en silla.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=HfWa2Gf-T7c",
+     "titulo": "Estiramiento de piriforme en figura 4 | Figure 4 Piriformis Stretch",
+     "canal": "Trainer Alex León",
+     "idioma": "es/en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=cBFDMWI3MA0",
+     "titulo": "Seated Figure 4 Glute Piriformis Static Stretch",
+     "canal": "Vitality Central",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "adductor-stretch",
+   "nombre": "Elongación de aductores (rana parcial o mariposa)",
+   "categoria": "elongacion",
+   "region": "aductores (ingle)",
+   "tipo": "estatico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 30,
+    "por_lado": false,
+    "descanso_s": 10
+   },
+   "indicaciones": [
+    "Sentado con las plantas juntas y las rodillas hacia afuera (mariposa).",
+    "Espalda larga; inclina el tronco adelante desde la cadera.",
+    "Deja caer las rodillas sin presionarlas con fuerza.",
+    "Intensidad 3-4/10."
+   ],
+   "errores_comunes": [
+    "Redondear la espalda.",
+    "Empujar las rodillas con los codos de forma brusca.",
+    "Rebotar."
+   ],
+   "respiracion": "Respiración lenta.",
+   "regresion": "Pies más alejados del cuerpo o sentado contra una pared.",
+   "progresion": "Versión en cuatro apoyos con rodillas separadas (rana) llevando la cadera atrás.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Sin carga relevante sobre el hombro.",
+   "contraindicaciones": "Dolor inguinal agudo o hernia: consultar.",
+   "momento": [
+    "despues"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=Ob9joyd2fRA",
+     "titulo": "403. Estiramiento aductores sentado plantas enfrentadas",
+     "canal": "Proet Ejercicio Terapéutico",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NatR1CMhbRU",
+     "titulo": "Estiramiento de Mariposa Sentado | Flexibilidad de Cadera en 30 Segundos",
+     "canal": "SE-ER rutinasencasa",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "calf-stretch",
+   "nombre": "Elongación de pantorrilla en pared",
+   "categoria": "elongacion",
+   "region": "pantorrilla (gemelos y sóleo)",
+   "tipo": "estatico",
+   "equipo": [
+    "pared"
+   ],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 30,
+    "por_lado": true,
+    "descanso_s": 10
+   },
+   "indicaciones": [
+    "Manos en la pared, una pierna atrás con el talón en el suelo y la punta al frente.",
+    "Rodilla trasera extendida (gemelo); luego flectada (sóleo).",
+    "Lleva la cadera adelante hasta sentir tensión 3-4/10."
+   ],
+   "errores_comunes": [
+    "Talón que se despega.",
+    "Pie trasero girado hacia afuera.",
+    "Arquear la espalda."
+   ],
+   "respiracion": "Respiración lenta.",
+   "regresion": "Paso más corto.",
+   "progresion": "Punta del pie apoyada en un peldaño o pared.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Brazos a la altura del pecho, sin carga relevante.",
+   "contraindicaciones": "Dolor aquiliano agudo: rango suave.",
+   "momento": [
+    "despues",
+    "ruta"
+   ],
+   "alternativa_en_casa": "Bicicleta o poste como apoyo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=nl-ho9I_yoc",
+     "titulo": "Estiramiento de Gemelos y sóleo (Triceps Sural)",
+     "canal": "Móveo Fisioterapia y Pilates",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=k4yLrSx0880",
+     "titulo": "Los Mejores ESTIRAMIENTOS para GEMELO y SOLEO",
+     "canal": "OptimaSport Preparación Física",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "wrist-flexor-extensor",
+   "nombre": "Elongación de flexores y extensores de muñeca",
+   "categoria": "elongacion",
+   "region": "antebrazo y muñeca",
+   "tipo": "estatico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 20,
+    "por_lado": true,
+    "descanso_s": 5
+   },
+   "indicaciones": [
+    "Brazo al frente a la altura del pecho o más abajo, codo extendido.",
+    "Flexores: palma hacia adelante, con la otra mano lleva los dedos hacia atrás.",
+    "Extensores: palma hacia abajo, lleva el dorso de la mano hacia ti.",
+    "Intensidad suave, 3/10."
+   ],
+   "errores_comunes": [
+    "Tirar con fuerza.",
+    "Elevar el brazo por encima del hombro.",
+    "Provocar hormigueo."
+   ],
+   "respiracion": "Respiración natural.",
+   "regresion": "Codo flectado.",
+   "progresion": "Mayor duración, no mayor fuerza.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Brazo a la altura del pecho o más bajo.",
+   "contraindicaciones": "Hormigueo en los dedos: suspender (ver alertas).",
+   "momento": [
+    "despues",
+    "ruta"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=96XSWcSXok4",
+     "titulo": "Estiramiento de los flexores de antebrazo",
+     "canal": "Clínica CEMTRO",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nk594Mbtn0c",
+     "titulo": "Estiramiento de los extensores del antebrazo",
+     "canal": "Clínica CEMTRO",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "standing-lumbar-extension",
+   "nombre": "Extensión lumbar de pie",
+   "categoria": "en_ruta",
+   "region": "columna lumbar",
+   "tipo": "dinamico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 1,
+    "reps": 8,
+    "segundos": null,
+    "por_lado": false,
+    "descanso_s": 0
+   },
+   "indicaciones": [
+    "De pie, pies al ancho de cadera, manos en la parte baja de la espalda.",
+    "Inclínate hacia atrás suavemente desde la cintura, mirando al frente.",
+    "Pausa 1-2 s y vuelve a la posición erguida.",
+    "Útil en cada control tras horas en posición flectada."
+   ],
+   "errores_comunes": [
+    "Echar la cabeza hacia atrás.",
+    "Doblar las rodillas.",
+    "Forzar el rango."
+   ],
+   "respiracion": "Exhala al extender, inhala al volver.",
+   "regresion": "Rango pequeño.",
+   "progresion": "Pausa más larga (3 s).",
+   "precaucion_hombro": false,
+   "nota_hombro": "Manos apoyadas en la cadera sin llevar los codos muy atrás.",
+   "contraindicaciones": "Dolor que aumenta o irradia a la pierna: suspender y consultar. Estenosis lumbar: por verificar con profesional.",
+   "momento": [
+    "ruta",
+    "despues"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=QmDc4mjGHLo",
+     "titulo": "McKenzie Method - Lumbar Extension In Standing",
+     "canal": "Adelaide West Physio + Pilates | Headache Clinic",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=11hoSvYzg0Q",
+     "titulo": "Mckenzie Method exercises for low back pain - Extension in standing",
+     "canal": "Axial Spine & Wellness",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "neck-lateral-tilt",
+   "nombre": "Inclinación lateral de cuello",
+   "categoria": "en_ruta",
+   "region": "cuello (trapecio superior, escalenos)",
+   "tipo": "estatico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 20,
+    "por_lado": true,
+    "descanso_s": 5
+   },
+   "indicaciones": [
+    "De pie o sentado, hombros relajados hacia abajo.",
+    "Inclina la oreja hacia el hombro sin subir el hombro.",
+    "Opcional: mano sobre la cabeza solo como peso, sin tirar.",
+    "Intensidad 3/10."
+   ],
+   "errores_comunes": [
+    "Tirar de la cabeza con la mano.",
+    "Subir el hombro hacia la oreja.",
+    "Rotar la cabeza."
+   ],
+   "respiracion": "Respiración lenta; exhala para relajar el hombro contrario.",
+   "regresion": "Sin la mano, rango corto.",
+   "progresion": "Bajar el hombro contrario (mano detrás de la cadera).",
+   "precaucion_hombro": false,
+   "nota_hombro": "Si se baja el hombro contrario con la mano detrás de la cadera, hacerlo sin forzar la rotación interna.",
+   "contraindicaciones": "Mareo, hormigueo en brazos o debilidad de cuello: suspender y consultar.",
+   "momento": [
+    "ruta",
+    "despues"
+   ],
+   "alternativa_en_casa": "No requiere equipo.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=RIvdhEsd_2M",
+     "titulo": "Estiramiento cervical lateral | Trapecio superior y cuello",
+     "canal": "Ramona Gorraiz",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=9G66BbaZimY",
+     "titulo": "Estiramientos para las cervicales: musculatura del Trapecio Superior",
+     "canal": "Fisioincorpore",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": []
+  }
+ ],
+ "plantillas_rutina": {
+  "rutina-C": {
+   "nombre": "Rutina C · Activación previa",
+   "objetivo": "Activar glúteos 30 min antes de una sesión clave. Una sola serie liviana: no es para cansarte.",
+   "duracion_min": 5,
+   "ejercicios": [
+    {
+     "id": "single-leg-glute-bridge",
+     "series": 1,
+     "reps": 10,
+     "por_lado": true,
+     "peso_kg": 5,
+     "nota": "Mancuerna de 5 kg sobre la cadera."
+    },
+    {
+     "id": "goblet-squat",
+     "series": 1,
+     "reps": 8,
+     "peso_kg": 10,
+     "nota": "Lenta, mancuerna de 10 kg."
+    },
+    {
+     "id": "plank",
+     "series": 2,
+     "segundos": 20
+    }
+   ]
+  },
+  "rutina-A": {
+   "nombre": "Rutina A · Fuerza en casa (2 series)",
+   "objetivo": "Fuerza de piernas y tronco con mancuernas. Semana de descarga: mismo peso de las sesiones anteriores, no lo subas. Parar con 2 repeticiones de reserva; descanso 60-90 s. Mínimo si el día no da: Rutina B.",
+   "duracion_min": 30,
+   "ejercicios": [
+    {
+     "id": "goblet-squat",
+     "series": 2,
+     "reps": 10,
+     "peso_kg": 10,
+     "nota": "Una mancuerna al pecho, 10-15 kg. 8-10 reps. Carga inicial sugerida, por verificar: ajústala para terminar con 2 repeticiones en reserva."
+    },
+    {
+     "id": "bulgarian-split-squat",
+     "series": 2,
+     "reps": 8,
+     "por_lado": true,
+     "peso_kg": 5,
+     "nota": "Pie de atrás en la banca (o una silla firme), 2 mancuernas de 5-10 kg, bajar en 3 s. Carga inicial sugerida, por verificar: ajústala para terminar con 2 repeticiones en reserva."
+    },
+    {
+     "id": "romanian-deadlift",
+     "series": 2,
+     "reps": 10,
+     "peso_kg": 10,
+     "nota": "2 mancuernas, espalda recta, 8-10 reps. Carga inicial sugerida, por verificar: ajústala para terminar con 2 repeticiones en reserva."
+    },
+    {
+     "id": "single-leg-glute-bridge",
+     "series": 2,
+     "reps": 10,
+     "por_lado": true,
+     "peso_kg": 5,
+     "nota": "Mancuerna sobre la cadera."
+    },
+    {
+     "id": "one-arm-row",
+     "series": 2,
+     "reps": 10,
+     "por_lado": true,
+     "peso_kg": 10,
+     "nota": "Apoyado en la banca o una silla firme, 8-10 reps por lado. Carga inicial sugerida, por verificar: ajústala para terminar con 2 repeticiones en reserva."
+    },
+    {
+     "id": "step-up",
+     "series": 2,
+     "reps": 10,
+     "por_lado": true,
+     "peso_kg": 5,
+     "nota": "Con mancuernas en la banca (45 cm, alta): las primeras sesiones sin peso. Carga inicial sugerida, por verificar: termina con 3 repeticiones en reserva."
+    },
+    {
+     "id": "plank",
+     "series": 2,
+     "segundos": 40,
+     "nota": "30-45 s."
+    },
+    {
+     "id": "side-plank",
+     "series": 2,
+     "segundos": 30,
+     "por_lado": true
+    }
+   ]
+  },
+  "rutina-B": {
+   "nombre": "Rutina B · Movilidad (10-12 min)",
+   "objetivo": "Movilidad y postura después de la bici. Sin carga de piernas.",
+   "duracion_min": 12,
+   "ejercicios": [
+    {
+     "id": "hip-flexor-stretch",
+     "series": 2,
+     "segundos": 40,
+     "por_lado": true,
+     "nota": "Cojín bajo la rodilla."
+    },
+    {
+     "id": "cat-camel",
+     "series": 1,
+     "reps": 10
+    },
+    {
+     "id": "thoracic-rotation",
+     "series": 1,
+     "reps": 8,
+     "por_lado": true
+    },
+    {
+     "id": "chest-opening-low",
+     "series": 2,
+     "segundos": 30
+    },
+    {
+     "id": "hamstring-towel",
+     "series": 2,
+     "segundos": 40,
+     "por_lado": true,
+     "nota": "Toalla como correa, acostado."
+    }
+   ]
+  },
+  "pre-salida-6min": {
+   "nombre": "Pre-salida (6 min)",
+   "objetivo": "Movilidad dinámica antes de rodar; sin elongación estática sostenida.",
+   "duracion_min": 6,
+   "ejercicios": [
+    {
+     "id": "cat-camel",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": false
+    },
+    {
+     "id": "hip-circles",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "leg-swings",
+     "series": 1,
+     "reps": 10,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "thoracic-rotation",
+     "series": 1,
+     "reps": 6,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "bird-dog",
+     "series": 1,
+     "reps": 6,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "chin-tuck-isometric",
+     "series": 1,
+     "reps": 5,
+     "segundos": 5,
+     "por_lado": false
+    }
+   ]
+  },
+  "post-salida-12min": {
+   "nombre": "Post-salida (12 min)",
+   "objetivo": "Elongación estática tras rodar: 2 × 30 s por lado, intensidad 3-4/10.",
+   "duracion_min": 12,
+   "ejercicios": [
+    {
+     "id": "hip-flexor-stretch",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "hamstring-towel",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "figure-4",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "calf-stretch",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "chest-opening-low",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "neck-lateral-tilt",
+     "series": 1,
+     "reps": null,
+     "segundos": 20,
+     "por_lado": true
+    }
+   ]
+  },
+  "dia-fuerza-core-A": {
+   "nombre": "Día de fuerza + core A",
+   "objetivo": "Fuerza general para ciclista; fase F0 por defecto (2-3 × 10-15, RIR 3-4).",
+   "duracion_min": 45,
+   "fase_defecto": "F0",
+   "calentamiento": [
+    {
+     "id": "cat-camel",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": false
+    },
+    {
+     "id": "hip-circles",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "wall-slide",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": false
+    }
+   ],
+   "ejercicios": [
+    {
+     "id": "goblet-squat",
+     "series": 2,
+     "reps": 12,
+     "segundos": null,
+     "por_lado": false
+    },
+    {
+     "id": "romanian-deadlift",
+     "series": 2,
+     "reps": 12,
+     "segundos": null,
+     "por_lado": false
+    },
+    {
+     "id": "one-arm-row",
+     "series": 2,
+     "reps": 12,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "single-leg-glute-bridge",
+     "series": 2,
+     "reps": 12,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "calf-raise-unilateral",
+     "series": 2,
+     "reps": 15,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "ytw",
+     "series": 2,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": false,
+     "nota": "Y sin peso y en rango indoloro."
+    },
+    {
+     "id": "pallof-press",
+     "series": 2,
+     "reps": 10,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "dead-bug",
+     "series": 2,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "side-plank",
+     "series": 2,
+     "reps": null,
+     "segundos": 20,
+     "por_lado": true
+    }
+   ],
+   "nota": "Orden: multiarticulares primero, core al final. Frecuencia sugerida 2 días/semana (con día B por definir)."
+  },
+  "en-ruta-controles": {
+   "nombre": "En ruta (controles)",
+   "objetivo": "2-4 min en cada control o detención para descomprimir cuello, lumbar, manos y caderas.",
+   "duracion_min": 3,
+   "ejercicios": [
+    {
+     "id": "standing-lumbar-extension",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": false
+    },
+    {
+     "id": "neck-lateral-tilt",
+     "series": 1,
+     "reps": null,
+     "segundos": 20,
+     "por_lado": true
+    },
+    {
+     "id": "chin-tuck-isometric",
+     "series": 1,
+     "reps": 5,
+     "segundos": 5,
+     "por_lado": false
+    },
+    {
+     "id": "wrist-flexor-extensor",
+     "series": 1,
+     "reps": null,
+     "segundos": 20,
+     "por_lado": true
+    },
+    {
+     "id": "hip-flexor-stretch",
+     "series": 1,
+     "reps": null,
+     "segundos": 20,
+     "por_lado": true,
+     "nota": "Versión de pie en zancada."
+    },
+    {
+     "id": "calf-stretch",
+     "series": 1,
+     "reps": null,
+     "segundos": 20,
+     "por_lado": true
+    }
+   ]
+  },
+  "recuperacion-post-brevet": {
+   "nombre": "Recuperación post-brevet",
+   "objetivo": "Movilidad suave en los 1-3 días posteriores a un brevet; sin fuerza pesada.",
+   "duracion_min": 15,
+   "ejercicios": [
+    {
+     "id": "cat-camel",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": false
+    },
+    {
+     "id": "hip-circles",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "90-90-hip",
+     "series": 1,
+     "reps": 5,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "figure-4",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "hamstring-towel",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "adductor-stretch",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": false
+    },
+    {
+     "id": "calf-stretch",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "chest-opening-low",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "median-nerve-glide",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "chin-tuck-isometric",
+     "series": 1,
+     "reps": 5,
+     "segundos": 5,
+     "por_lado": false
+    }
+   ],
+   "nota": "Retomar fuerza 48-72 h después del brevet, partiendo una fase por debajo o con RIR +1 (por verificar: depende de distancia y fatiga)."
+  }
+ },
+ "reglas_progresion": {
+  "fases": [
+   {
+    "id": "F0",
+    "nombre": "Técnica",
+    "series": [
+     2,
+     3
+    ],
+    "reps": [
+     10,
+     15
+    ],
+    "rir": [
+     3,
+     4
+    ],
+    "descanso_s": [
+     60,
+     90
+    ],
+    "duracion_semanas_sugerida": [
+     3,
+     4
+    ],
+    "duracion_nota": "por verificar"
+   },
+   {
+    "id": "F1",
+    "nombre": "Hipertrofia/fuerza base",
+    "series": [
+     3,
+     3
+    ],
+    "reps": [
+     8,
+     10
+    ],
+    "rir": [
+     2,
+     3
+    ],
+    "descanso_s": [
+     90,
+     120
+    ],
+    "duracion_semanas_sugerida": [
+     4,
+     6
+    ],
+    "duracion_nota": "por verificar"
+   },
+   {
+    "id": "F2",
+    "nombre": "Fuerza",
+    "series": [
+     3,
+     4
+    ],
+    "reps": [
+     4,
+     6
+    ],
+    "rir": [
+     1,
+     2
+    ],
+    "descanso_s": [
+     120,
+     180
+    ],
+    "duracion_semanas_sugerida": [
+     4,
+     6
+    ],
+    "duracion_nota": "por verificar"
+   }
+  ],
+  "doble_progresion": {
+   "subir_peso_si": "Todas las series llegan al tope del rango de reps con el RIR objetivo en 2 sesiones consecutivas.",
+   "sesiones_consecutivas_requeridas": 2,
+   "incremento_sugerido": {
+    "mancuernas_kg": [
+     1,
+     2.5
+    ],
+    "barra_kg": [
+     2.5,
+     5
+    ],
+    "nota": "Por verificar según los saltos reales de las mancuernas ajustables y discos disponibles."
+   },
+   "tras_subir": "Volver al mínimo del rango de reps y progresar de nuevo."
+  },
+  "bajar_carga": {
+   "porcentaje": [
+    5,
+    10
+   ],
+   "si_cualquiera": [
+    "No se llega al mínimo del rango de reps",
+    "RIR 0 (fallo) en una serie",
+    "Dolor ≥3/10 durante o después"
+   ]
+  },
+  "dolor": {
+   "escala": "0-10",
+   "aceptable_max": 2,
+   "umbral_reducir": 3,
+   "nota": "Dolor ≥3/10 o que aumenta al día siguiente: bajar carga o rango; si persiste, ver alertas."
+  },
+  "hombro": {
+   "evitar_al_inicio": [
+    "Fondos (dips)",
+    "Press tras nuca",
+    "Rotación externa forzada",
+    "Elongación detrás de la espalda con carga",
+    "Carga pesada sobre la cabeza"
+   ],
+   "progresion_tren_superior": "Más lenta que en piernas; priorizar rango indoloro antes que carga."
+  },
+  "elongacion": {
+   "series": [
+    2,
+    3
+   ],
+   "segundos": 30,
+   "intensidad_max_10": 4,
+   "meta_min_por_grupo_semana": 5,
+   "momento": "Estática después de rodar; dinámica antes."
+  },
+  "frecuencia_fuerza_semana": {
+   "valor": [
+    2,
+    2
+   ],
+   "nota": "Consenso habitual para ciclistas de resistencia; ajustar en semanas de brevet."
+  },
+  "rir_definicion": "Repeticiones en reserva: cuántas reps más podrías hacer con buena técnica al terminar la serie."
+ },
+ "alertas": [
+  {
+   "id": "dolor-agudo",
+   "senal": "Dolor agudo, punzante o súbito durante un ejercicio.",
+   "accion": "Detener el ejercicio. Si no cede en minutos o reaparece, consultar."
+  },
+  {
+   "id": "dolor-24h",
+   "senal": "Dolor que dura más de 24 h tras la sesión o empeora día a día.",
+   "accion": "Pausar el ejercicio implicado y consultar a kinesiólogo o médico."
+  },
+  {
+   "id": "hormigueo-manos",
+   "senal": "Hormigueo o adormecimiento persistente en manos o dedos (más allá de la salida o de un deslizamiento neural).",
+   "accion": "Revisar posición en la bicicleta (manubrio, guantes) y consultar si persiste más de unos días."
+  },
+  {
+   "id": "debilidad-cuello",
+   "senal": "Debilidad de cuello, mareo, visión alterada o incapacidad de sostener la cabeza en posición de ruta.",
+   "accion": "Detener la actividad y consultar con prontitud."
+  },
+  {
+   "id": "hombro-nocturno",
+   "senal": "Dolor de hombro nocturno que despierta o impide dormir sobre ese lado.",
+   "accion": "Suspender ejercicios con precaución de hombro y consultar (antecedente de fractura de manguito)."
+  },
+  {
+   "id": "lumbar-irradiado",
+   "senal": "Dolor lumbar que se irradia a la pierna, bajo la rodilla, o con hormigueo/debilidad en el pie.",
+   "accion": "Suspender peso muerto, hip thrust y extensiones; consultar."
+  },
+  {
+   "id": "banderas-rojas",
+   "senal": "Pérdida de control de esfínteres, adormecimiento en la zona genital o debilidad progresiva en piernas.",
+   "accion": "Urgencia médica inmediata."
+  }
+ ],
+ "recursos_generales": [
+  {
+   "id": "general-adjustable-dumbbells",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=5lmTrJAtipM",
+     "titulo": "Mancuernas ajustables ¿Qué son y cómo funcionan?",
+     "canal": "Tecnocio.com",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=G0atgXSR5YE",
+     "titulo": "MANCUERNAS AJUSTABLES para entrenar en casa : El cambio que tu rutina necesita",
+     "canal": "Entrenador Personal - Malagaentrena",
+     "idioma": "es",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [],
+   "nota": "Genéricos (tienda/entrenador), no específicos de seguridad con collares; el manual del modelo es la fuente primaria."
+  },
+  {
+   "id": "general-breathing-bracing",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=XhM3fli3A_s",
+     "titulo": "How to Breathe and Brace Correctly When Lifting Heavy | Valsalva Maneuver",
+     "canal": "Testify Strength & Conditioning",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5w0wztWEOaU",
+     "titulo": "Deadlift Breathing & Bracing",
+     "canal": "DoanAbility",
+     "idioma": "en",
+     "duracion_aprox": "por verificar",
+     "licencia": "YouTube estándar (CC no visible)",
+     "verificado": true
+    }
+   ],
+   "fotos_o_guias": [],
+   "nota": "Solo inglés. Para principiante: bracing con respiración normal, no sostener el aliento con cargas altas; consultar médico si hay antecedentes de presión arterial."
+  }
+ ],
+ "plan_illapel": [
+  {
+   "fecha": "2026-12-23",
+   "rutinas": [
+    "rutina-C"
+   ],
+   "nota": "30 min antes de Monhuaca 2x15'."
+  },
+  {
+   "fecha": "2026-12-24",
+   "rutinas": [
+    "rutina-B"
+   ],
+   "nota": "Solo movilidad, sin carga de piernas."
+  },
+  {
+   "fecha": "2026-12-25",
+   "rutinas": [
+    "rutina-B"
+   ],
+   "nota": "Solo movilidad, sin carga de piernas."
+  },
+  {
+   "fecha": "2026-12-27",
+   "rutinas": [
+    "rutina-C",
+    "rutina-B"
+   ],
+   "nota": "C antes de la etapa 3 simulada; B en la noche."
+  },
+  {
+   "fecha": "2026-12-28",
+   "rutinas": [
+    "rutina-B"
+   ],
+   "nota": "Recuperación tras la simulación."
+  },
+  {
+   "fecha": "2026-12-31",
+   "rutinas": [
+    "rutina-A"
+   ],
+   "nota": "Última carga de fuerza antes del Desafío: 2 series, mismo peso."
+  },
+  {
+   "fecha": "2027-01-02",
+   "rutinas": [
+    "rutina-C"
+   ],
+   "nota": "30 min antes de los 2x20'. Sin mancuernas si prefieres llegar más fresco."
+  },
+  {
+   "fecha": "2027-01-04",
+   "rutinas": [
+    "rutina-B"
+   ],
+   "nota": "Semana de carrera: solo movilidad."
+  },
+  {
+   "fecha": "2027-01-05",
+   "rutinas": [
+    "rutina-C"
+   ],
+   "nota": "Sin carga de piernas ni mancuernas: puente sin peso 1x10, sentadilla de peso corporal 1x8, plancha 2x20 s."
+  },
+  {
+   "fecha": "2027-01-06",
+   "rutinas": [
+    "rutina-B"
+   ],
+   "nota": "Solo movilidad."
+  },
+  {
+   "fecha": "2027-01-08",
+   "rutinas": [
+    "rutina-B"
+   ],
+   "nota": "En la noche, después de la etapa 1."
+  },
+  {
+   "fecha": "2027-01-09",
+   "rutinas": [
+    "rutina-B"
+   ],
+   "nota": "En la noche, después de la etapa 2."
+  },
+  {
+   "fecha": "2027-01-10",
+   "rutinas": [
+    "rutina-B"
+   ],
+   "nota": "En la noche, después de la etapa 3."
+  }
+ ]
+}
