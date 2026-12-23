@@ -133,6 +133,10 @@ button.strava.st-hold.cargando,button.strava.st-hold.cargando:active{background:
 button.strava.st-hold.intv,.btn.strava.intv{background:linear-gradient(180deg,#2a72c4,#1f5fa8);border-bottom-color:#123a68;color:#fff;text-shadow:none}
 button.strava.st-hold.intv.cargando,button.strava.st-hold.intv.cargando:active{background:linear-gradient(90deg,#2a72c4 var(--p,0%),#123a68 var(--p,0%))}
 .intv-bloque{margin-top:10px}
+/* Ya cargada: verde (etiqueta con filete y botón) */
+.btn.strava.cargada,.btn.strava.intv.cargada{background:linear-gradient(180deg,#22844a,#1a6b3a);border-bottom-color:#0f4524;color:#fff;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 14px -6px rgba(15,69,36,.6)}
+.btn.strava.cargada{width:100%;margin-top:10px;padding:8px 8px;gap:8px;font-size:18px;line-height:1.15;letter-spacing:0}
+.btn.strava.cargada svg.i{flex:none}
 .intv-bloque .st-barra i{background:#2a72c4}
 .row>button.strava{flex:1 1 220px}
 /* Etiqueta "En Strava": mismo naranja, en tono suave */
@@ -816,7 +820,7 @@ const tonoActual = () => ({ oscuro: 'noche', claro: 'dia' }[D.tema] || (TONOS.so
 /* ---------- Ícono de la app: mano o pie ----------
    APP_BUILD sube con cada actualización, junto con el nombre de la caché en sw.js (ejercicios-proto-vNN).
    Modo «auto»: al detectar una versión nueva alterna mano ↔ pie. Se guarda aparte de los entrenamientos (no entra en el respaldo). */
-const APP_BUILD = 27;
+const APP_BUILD = 28;
 const IK = 'fuerza-icono-v1';
 let IC = { modo: 'auto', build: 0, fig: 'mano' }, icOsc = false;
 try { const g = JSON.parse(localStorage.getItem(IK) || 'null'); if (g && typeof g === 'object') IC = Object.assign(IC, g); } catch (e) { /* nada */ }
@@ -1484,7 +1488,7 @@ async function stSondear(s) {
 }
 function stAviso(s) {
   const e = s.strava || {};
-  U.msg = e.estado === 'listo' ? (e.duplicada ? 'Esa sesión ya estaba en Strava.' : 'Sesión subida a Strava.') : e.estado === 'procesando' ? 'Strava la está procesando; se confirma sola.' : (e.error || '');
+  U.msg = e.estado === 'listo' ? (e.duplicada ? 'Esa sesión ya estaba en Strava.' : '') : e.estado === 'procesando' ? 'Strava la está procesando; se confirma sola.' : (e.error || '');
   if (['historial', 'ajustes'].includes(U.pant)) render(false);
 }
 // Prefiere .fit (series y kilos legibles para Strava); si algo fallara al armarlo, cae al .tcx de antes.
@@ -1591,7 +1595,7 @@ function stHash() {
 }
 const stBoton = s => {
   const e = s.strava || {};
-  if (e.estado === 'listo') return '<div class="estado"><span class="badge st" role="status">' + ic('ok') + ' Actividad cargada</span></div><a class="btn strava" href="https://www.strava.com/activities/' + esc(e.activityId) + '" target="_blank" rel="noopener">Ver en Strava ' + ic('ext') + '<span class="vh"> (abre Strava en otra pestaña)</span></a>';
+  if (e.estado === 'listo') return '<a class="btn strava cargada" href="https://www.strava.com/activities/' + esc(e.activityId) + '" target="_blank" rel="noopener">' + ic('ok') + ' <span>Actividad cargada en Strava</span><span class="vh"> (abre Strava en otra pestaña)</span></a>';
   if (e.estado === 'enviando' || e.estado === 'procesando') { const proc = e.estado === 'procesando';
     return '<div class="st-subida" role="status">' + (proc ? 'Strava está procesando la actividad…' : 'Subiendo a Strava…') + '<div class="st-barra" aria-hidden="true"><i style="width:' + (proc ? 80 : 45) + '%"></i></div></div>'; }
   const falta = U.stFalta === s.id && !stListo();
@@ -1652,11 +1656,11 @@ async function ivSubir(id) {
 const ivBoton = s => {
   const e = s.intv || {};
   let h;
-  if (e.estado === 'listo') h = '<div class="estado"><span class="badge st" role="status">' + ic('ok') + ' Cargada en intervals.icu</span></div><a class="btn strava intv" href="https://intervals.icu/' + (e.activityId ? 'activities/' + esc(e.activityId) : '') + '" target="_blank" rel="noopener">Ver en intervals.icu ' + ic('ext') + '</a>';
-  else if (ivVuelo.has(s.id)) h = '<div class="st-subida" role="status">Subiendo a intervals.icu…<div class="st-barra" aria-hidden="true"><i style="width:60%"></i></div></div>';
+  if (e.estado === 'listo') h = '<a class="btn strava intv cargada" href="https://intervals.icu/' + (e.activityId ? 'activities/' + esc(e.activityId) : '') + '" target="_blank" rel="noopener">' + ic('ok') + ' <span>Actividad cargada en intervals</span><span class="vh"> (abre intervals en otra pestaña)</span></a>';
+  else if (ivVuelo.has(s.id)) h = '<div class="st-subida" role="status">Subiendo a intervals…<div class="st-barra" aria-hidden="true"><i style="width:60%"></i></div></div>';
   else {
     const falta = U.ivFalta === s.id && !IV.clave;
-    h = '<button class="strava st-hold intv"' + fk('intv', 'subir:' + s.id) + '>' + ic('subir') + ' <span>Subir a intervals.icu</span></button>' +
+    h = '<button class="strava st-hold intv"' + fk('intv', 'subir:' + s.id) + '>' + ic('subir') + ' <span>Subir a intervals</span></button>' +
       (falta ? '<p class="aviso err" role="alert">No se subió: falta guardar tu clave de intervals.icu.</p><button' + fk('intv', 'irclave') + '>Poner la clave en Datos</button>'
         : (IV.clave ? '<div class="st-ayuda">Mantén presionado 3 segundos para subir</div>' : '')) +
       (e.estado === 'error' ? '<div class="sec" role="status">' + esc(e.error) + '</div>' : '');
