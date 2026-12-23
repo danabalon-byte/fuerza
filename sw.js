@@ -1,5 +1,5 @@
 /* Service worker del prototipo: cache de la cáscara; red primero con respaldo en caché. */
-const CACHE = 'ejercicios-proto-v18';
+const CACHE = 'ejercicios-proto-v19';
 const CASCARA = ['./', './index.html', './manifest.json', './icon.svg', './fonts/barlow-latin-400-normal.woff2', './fonts/barlow-latin-500-normal.woff2', './fonts/barlow-latin-600-normal.woff2', './fonts/barlow-condensed-latin-600-normal.woff2', './fonts/barlow-condensed-latin-700-normal.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCARA)).then(() => self.skipWaiting()));
