@@ -129,6 +129,11 @@ button.strava.st-hold.cargando,button.strava.st-hold.cargando:active{background:
 .st-subida{margin:8px 0;font-weight:700}
 .st-barra{height:14px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
 .st-barra i{display:block;height:100%;background:var(--st)}
+/* intervals.icu: mismo botón, en azul */
+button.strava.st-hold.intv,.btn.strava.intv{background:linear-gradient(180deg,#2a72c4,#1f5fa8);border-bottom-color:#123a68;color:#fff;text-shadow:none}
+button.strava.st-hold.intv.cargando,button.strava.st-hold.intv.cargando:active{background:linear-gradient(90deg,#2a72c4 var(--p,0%),#123a68 var(--p,0%))}
+.intv-bloque{margin-top:10px}
+.intv-bloque .st-barra i{background:#2a72c4}
 .row>button.strava{flex:1 1 220px}
 /* Etiqueta "En Strava": mismo naranja, en tono suave */
 .badge.st{background:var(--st-soft);border:1.5px solid var(--st);color:var(--st-text);font-weight:700;font-size:13px;padding:4px 12px;box-shadow:inset 0 1px 3px var(--presssh);margin:0}
@@ -811,7 +816,7 @@ const tonoActual = () => ({ oscuro: 'noche', claro: 'dia' }[D.tema] || (TONOS.so
 /* ---------- Ícono de la app: mano o pie ----------
    APP_BUILD sube con cada actualización, junto con el nombre de la caché en sw.js (ejercicios-proto-vNN).
    Modo «auto»: al detectar una versión nueva alterna mano ↔ pie. Se guarda aparte de los entrenamientos (no entra en el respaldo). */
-const APP_BUILD = 26;
+const APP_BUILD = 27;
 const IK = 'fuerza-icono-v1';
 let IC = { modo: 'auto', build: 0, fig: 'mano' }, icOsc = false;
 try { const g = JSON.parse(localStorage.getItem(IK) || 'null'); if (g && typeof g === 'object') IC = Object.assign(IC, g); } catch (e) { /* nada */ }
@@ -1155,7 +1160,7 @@ function vHistorial() {
     const sg = L.sugerirProgresion(L.seriesPorEjercicio(D.sesiones, e.id), R(), optsProg(e));
     h += '<div class="card"><button class="tarjeta-btn"' + fk('hist', e.id) + '><span><b>' + esc(e.nombre) + '</b><br><span class="sec">' + etiqAccion(sg) + '</span></span></button>' + (sg.alerta ? '<span class="badge sim">' + ic('warn') + 'Aviso de dolor</span>' : '') + '</div>';
   });
-  h += '<h2>Sesiones</h2>' + D.sesiones.slice().reverse().slice(0, 15).map(s => '<div class="card"><b>' + esc(fechaTxt(s.inicio)) + '</b> ' + (s.simulado ? '<span class="badge sim">SIMULADO</span>' : '') + '<br><span class="sec">' + esc(s.nombrePlantilla || '') + ' · RPE ' + esc(s.rpe) + (s.fc ? ' · FC media ' + esc(s.fc.media) + ' lpm' : '') + '</span><div class="acciones">' + stBoton(s) + '<button class="sec2"' + fk('tcx', s.id) + '><span>' + ic('bajar') + ' Exportar TCX</span><small>Para Strava, Garmin e intervals.icu</small></button></div></div>').join('');
+  h += '<h2>Sesiones</h2>' + D.sesiones.slice().reverse().slice(0, 15).map(s => '<div class="card"><b>' + esc(fechaTxt(s.inicio)) + '</b> ' + (s.simulado ? '<span class="badge sim">SIMULADO</span>' : '') + '<br><span class="sec">' + esc(s.nombrePlantilla || '') + ' · RPE ' + esc(s.rpe) + (s.fc ? ' · FC media ' + esc(s.fc.media) + ' lpm' : '') + '</span><div class="acciones">' + stBoton(s) + ivBoton(s) + '<button class="sec2"' + fk('tcx', s.id) + '><span>' + ic('bajar') + ' Exportar TCX</span><small>Para Strava, Garmin e intervals.icu</small></button></div></div>').join('');
   return h;
 }
 const optsProg = e => (e.dosis_defecto.segundos > 0 && !e.dosis_defecto.reps) ? { modoTiempo: true, objetivoSeg: e.dosis_defecto.segundos } : null;
@@ -1181,7 +1186,7 @@ function vAjustes() {
     '<div class="card"><h3 style="margin-top:0">Tu equipo: cargas posibles</h3><p class="sec">Set Boomfit: «Barra mancuerna» (barra corta con 2 seguros, ≈1,5 kg, por verificar: pésala) + discos iguales a cada lado. «Barra preolímpica» = las 2 barras de mancuerna unidas con el acople central.</p><p class="sec"><b>Dos mancuernas iguales (kg c/u):</b> ' + Logic.cargasMancuerna(true).map(o => fmtN(o.total)).join(' · ') + '</p><p class="sec"><b>Una mancuerna (kg):</b> ' + Logic.cargasMancuerna(false).map(o => fmtN(o.total)).join(' · ') + '</p></div>' +
     vIconoCard() +
     '<div class="card"><h3 style="margin-top:0">Pantalla</h3><p class="sec">Evita que el teléfono se bloquee mientras tienes la app abierta, para no perder la sesión.</p><button' + fk('pantalla') + ' aria-pressed="' + (D.pantalla !== false) + '">' + (D.pantalla !== false ? 'Pantalla siempre encendida: activada' : 'Pantalla siempre encendida: desactivada') + '</button></div>' +
-    vStravaCard() +
+    vStravaCard() + vIntvCard() +
     '<div class="card"><h3 style="margin-top:0">Respaldo</h3><p class="sec">Sesiones guardadas: <span class="num">' + D.sesiones.length + '</span></p><button' + fk('exportar') + '>Copiar respaldo</button><p class="sec">Copia todas tus sesiones. Pégalas en una nota o envíatelas por mensaje para no perderlas si cambias de teléfono o borras los datos del navegador.</p>' + (U.respaldoTxt ? '<label for="resp">Respaldo (selecciona y copia si el botón no pudo)</label><textarea id="resp" rows="5" readonly>' + esc(U.respaldoTxt) + '</textarea>' : '') + '<label for="pegar">Restaurar: pega aquí un respaldo (se fusiona con lo actual)</label><textarea id="pegar" rows="4" data-pegar="1"></textarea><button' + fk('importar-pegado') + '>Restaurar desde lo pegado</button></div>' +
     '<div class="card"><h3 style="margin-top:0">Catálogo</h3><p class="sec">Fuente actual: ' + esc(fuenteCat) + (C.simulado ? ' · <b>SIMULADO</b>' : '') + ' · ' + C.ejercicios.length + ' ejercicios</p><label for="cat">Cargar catalogo.json desde un archivo</label><input id="cat" type="file" accept="application/json,.json" data-cat="1"></div>' +
     '<div class="card"><h3 style="margin-top:0">Borrar datos</h3><button' + fk('borrar') + '>Borrar historial de este dispositivo</button></div>' +
@@ -1553,8 +1558,8 @@ const ST_MANTENER = 3000;
 let stPres = null;
 function stSoltar(completo) {
   const h = stPres; if (!h) return; stPres = null; cancelAnimationFrame(h.raf);
-  h.b.classList.remove('cargando'); h.b.style.removeProperty('--p'); h.txt.textContent = 'Subir a Strava';
-  if (completo) { if (navigator.vibrate) navigator.vibrate(60); stSubir(h.id); }
+  h.b.classList.remove('cargando'); h.b.style.removeProperty('--p'); h.txt.textContent = h.rotulo;
+  if (completo) { if (navigator.vibrate) navigator.vibrate(60); (h.b.dataset.act === 'intv' ? ivSubir : stSubir)(h.id); }
 }
 function stPaso() {
   const h = stPres; if (!h) return;
@@ -1564,11 +1569,12 @@ function stPaso() {
   h.txt.textContent = 'Mantén presionado… ' + Math.max(1, Math.ceil((1 - f) * ST_MANTENER / 1000));
   if (f >= 1) stSoltar(true); else h.raf = requestAnimationFrame(stPaso);
 }
-const stBotonSubir = el => el && el.closest && el.closest('button[data-act="strava"][data-v^="subir:"]');
+const stBotonSubir = el => el && el.closest && el.closest('button[data-act="strava"][data-v^="subir:"], button[data-act="intv"][data-v^="subir:"]');
+const stConSesion = b => b.dataset.act === 'intv' ? !!IV.clave : stListo();
 document.addEventListener('pointerdown', ev => {
-  const b = stBotonSubir(ev.target); if (!b || ev.button !== 0 || !stListo()) return;
+  const b = stBotonSubir(ev.target); if (!b || ev.button !== 0 || !stConSesion(b)) return;
   stSoltar(false);
-  stPres = { b, txt: b.querySelector('span'), id: b.dataset.v.slice(6), t0: performance.now(), x: ev.clientX, y: ev.clientY };
+  stPres = { b, txt: b.querySelector('span'), rotulo: b.querySelector('span').textContent, id: b.dataset.v.slice(6), t0: performance.now(), x: ev.clientX, y: ev.clientY };
   b.classList.add('cargando'); stPaso();
 });
 document.addEventListener('pointermove', ev => { if (stPres && Math.hypot(ev.clientX - stPres.x, ev.clientY - stPres.y) > 16) stSoltar(false); });
@@ -1609,6 +1615,74 @@ function vStravaCard() {
   }
   h += '<details style="margin-top:14px"><summary>Avanzado</summary><label for="st-url">Dirección del servicio</label><input id="st-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(ST.url) + '" data-st="1"><p class="sec">Ya viene puesta. Cámbiala solo si usas otro servicio propio.</p></details></div>';
   return h;
+}
+
+/* ---------- intervals.icu: subida directa desde el teléfono, con la clave personal (solo en este dispositivo, fuera del respaldo) ---------- */
+const IVK = 'fuerza-intervals-v1', ivVuelo = new Set();
+let IV = { clave: '', msg: '' };
+try { IV.clave = String((JSON.parse(localStorage.getItem(IVK) || '{}')).clave || ''); } catch (e) { /* vacío */ }
+const ivGuardar = () => { try { localStorage.setItem(IVK, JSON.stringify({ clave: IV.clave })); } catch (e) { /* sin almacenamiento */ } };
+const ivCab = () => ({ Authorization: 'Basic ' + btoa('API_KEY:' + IV.clave) });
+async function ivFetch(ruta, opc) {
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 30000);
+  try {
+    const r = await fetch('https://intervals.icu/api/v1/athlete/0' + ruta, Object.assign({ signal: ac.signal, headers: ivCab() }, opc));
+    return { s: r.status, j: await r.json().catch(() => null) };
+  } catch (e) { return { s: 0, j: null }; } finally { clearTimeout(to); }
+}
+const ivError = st => st === 0 ? 'Sin conexión con intervals.icu. Intenta de nuevo.' : (st === 401 || st === 403) ? 'intervals.icu no aceptó la clave. Revísala en Datos.' : 'intervals.icu respondió con un error (' + st + ').';
+async function ivSubir(id) {
+  const s = D.sesiones.find(x => x.id === id); if (!s || ivVuelo.has(id) || !IV.clave) return;
+  if (s.simulado && !confirm('Esta sesión es SIMULADA (catálogo de ejemplo). ¿Subirla igual a intervals.icu?')) return;
+  ivVuelo.add(id); s.intv = { estado: 'enviando' }; guardar(); if (U.pant === 'historial') render(false);
+  try {
+    let archivo, nombre;
+    try { archivo = new Blob([fitDe(s)]); nombre = 'fuerza-' + s.id + '.fit'; } catch (e) { archivo = new Blob([tcxDe(s)]); nombre = 'fuerza-' + s.id + '.tcx'; }
+    const f = new FormData(); f.append('file', archivo, nombre);
+    const q = new URLSearchParams({ name: 'Fuerza · ' + (s.nombrePlantilla || 'Sesión'), description: stDescripcion(s), external_id: 'fuerza-' + s.id });
+    const r = await ivFetch('/activities?' + q, { method: 'POST', body: f });
+    if (r.s === 200 || r.s === 201) {
+      const a = Array.isArray(r.j) ? r.j[0] : ((r.j && r.j.activities && r.j.activities[0]) || r.j);
+      s.intv = { estado: 'listo', activityId: a && a.id ? String(a.id) : '' };
+    } else s.intv = { estado: 'error', error: ivError(r.s) };
+  } catch (e) { s.intv = { estado: 'error', error: 'No se pudo armar el archivo.' }; }
+  finally { ivVuelo.delete(id); guardar(); }
+  if (['historial', 'ajustes'].includes(U.pant)) render(false);
+}
+const ivBoton = s => {
+  const e = s.intv || {};
+  let h;
+  if (e.estado === 'listo') h = '<div class="estado"><span class="badge st" role="status">' + ic('ok') + ' Cargada en intervals.icu</span></div><a class="btn strava intv" href="https://intervals.icu/' + (e.activityId ? 'activities/' + esc(e.activityId) : '') + '" target="_blank" rel="noopener">Ver en intervals.icu ' + ic('ext') + '</a>';
+  else if (ivVuelo.has(s.id)) h = '<div class="st-subida" role="status">Subiendo a intervals.icu…<div class="st-barra" aria-hidden="true"><i style="width:60%"></i></div></div>';
+  else {
+    const falta = U.ivFalta === s.id && !IV.clave;
+    h = '<button class="strava st-hold intv"' + fk('intv', 'subir:' + s.id) + '>' + ic('subir') + ' <span>Subir a intervals.icu</span></button>' +
+      (falta ? '<p class="aviso err" role="alert">No se subió: falta guardar tu clave de intervals.icu.</p><button' + fk('intv', 'irclave') + '>Poner la clave en Datos</button>'
+        : (IV.clave ? '<div class="st-ayuda">Mantén presionado 3 segundos para subir</div>' : '')) +
+      (e.estado === 'error' ? '<div class="sec" role="status">' + esc(e.error) + '</div>' : '');
+  }
+  return '<div class="intv-bloque">' + h + '</div>';
+};
+function vIntvCard() {
+  let h = '<div class="card"><h3 style="margin-top:0">intervals.icu</h3>' + (IV.msg ? '<p class="aviso inf" role="status">' + esc(IV.msg) + '</p>' : '');
+  if (IV.clave) h += '<p class="sec">Clave guardada en este teléfono.</p><div class="row"><button' + fk('intv', 'probar') + '>Probar conexión</button><button' + fk('intv', 'borrar') + '>Borrar la clave</button></div>';
+  else h += '<p class="sec">Copia tu clave en <a href="https://intervals.icu/settings" target="_blank" rel="noopener">intervals.icu → Settings</a>, sección «Developer Settings», y pégala aquí. Queda solo en este teléfono y no entra en el respaldo.</p>' +
+    '<label for="iv-clave">Clave API</label><input id="iv-clave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+    '<div class="acciones"><button' + fk('intv', 'guardar') + '>Guardar clave</button></div>';
+  return h + '</div>';
+}
+async function ivProbar() {
+  IV.msg = 'Probando…'; render(false);
+  const hoy = new Date().toLocaleDateString('sv');
+  const r = await ivFetch('/activities?oldest=' + hoy);
+  IV.msg = r.s === 200 ? 'Conexión correcta con intervals.icu.' : ivError(r.s); render(false);
+}
+function ivEvento(v) {
+  if (v === 'guardar') { const c = document.getElementById('iv-clave'); const k = c ? c.value.trim() : ''; if (!k) { IV.msg = 'Pega la clave antes de guardar.'; render(false); return; } IV.clave = k; ivGuardar(); ivProbar(); }
+  else if (v === 'probar') ivProbar();
+  else if (v === 'borrar') { if (!confirm('¿Borrar la clave de intervals.icu de este teléfono?')) return; IV.clave = ''; IV.msg = 'Clave borrada.'; ivGuardar(); render(false); }
+  else if (v === 'irclave') ir('ajustes');
+  else if (v.startsWith('subir:')) { if (!IV.clave) { U.ivFalta = v.slice(6); render(false); } else ivSubir(v.slice(6)); }
 }
 
 /* ---------- Rutina desplegada y reproductor ---------- */
@@ -1817,6 +1891,7 @@ document.addEventListener('click', ev => {
     case 'j': jEvento(v); break;
     case 'tcx': exportarTcx(v); break;
     case 'strava': if (v.startsWith('subir:') && stListo() && ev.detail !== 0) break; stEvento(v); break;
+    case 'intv': if (v.startsWith('subir:') && IV.clave && ev.detail !== 0) break; ivEvento(v); break;
     case 'iniciar': { const p = C.plantillas_rutina.find(x => x.id === U.plantilla); if (p) iniciarSesion(p.items, p); break; }
     case 'solo': iniciarSesion([{ id: v }], null); break;
     case 'detalle': ir('detalle', v); break;
