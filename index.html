@@ -31,6 +31,8 @@
   --track:#DDE1E8; --nav:#FBFBFD; --ctl:#818896;
   /* Módulo Ejercicio (propio de este módulo; ver NOTAS-DISENO.md): violeta = --z7 de Camino */
   --mod:#7B3FA0; --on-mod:#FBFBFD; --mod-soft:#EFE6F5; --mod-edge:#4F2468;
+  /* Strava: naranja de marca #FC4C02 (solo para acciones que llevan a Strava) */
+  --st:#FC4C02; --st-hi:#FF6A2B; --st-lo:#E24400; --st-edge:#A83000; --on-st:#FFF7F2; --st-soft:#FDE9DE; --st-text:#A83000;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
@@ -42,7 +44,7 @@
     --good:#4ADE9B; --good-soft:#13261E; --on-good:#0C1F16; --press:#0A0C10; --pressh:rgba(255,255,255,.07); --presssh:rgba(0,0,0,.75);
     --warn:#FFC857; --bad:#FF6B6B; --info:#7AA2FF;
     --track:#2A2F3A; --nav:#12151B; --ctl:#686E7B;
-    --mod:#C9A0E8; --on-mod:#1C0F26; --mod-soft:#2A1B36; --mod-edge:#8E62B3; color-scheme:dark;
+    --mod:#C9A0E8; --on-mod:#1C0F26; --mod-soft:#2A1B36; --mod-edge:#8E62B3; --st-soft:#2E1A10; --st-text:#FF9A6A; color-scheme:dark;
   }
 }
 :root[data-tone="noche"]{
@@ -53,7 +55,7 @@
   --good:#4ADE9B; --good-soft:#13261E; --on-good:#0C1F16; --press:#0A0C10; --pressh:rgba(255,255,255,.07); --presssh:rgba(0,0,0,.75);
   --warn:#FFC857; --bad:#FF6B6B; --info:#7AA2FF;
   --track:#2A2F3A; --nav:#12151B; --ctl:#686E7B;
-  --mod:#C9A0E8; --on-mod:#1C0F26; --mod-soft:#2A1B36; --mod-edge:#8E62B3; color-scheme:dark;
+  --mod:#C9A0E8; --on-mod:#1C0F26; --mod-soft:#2A1B36; --mod-edge:#8E62B3; --st-soft:#2E1A10; --st-text:#FF9A6A; color-scheme:dark;
 }
 :root[data-tone="tierra"]{
   --bg:#12140E; --surface:#1C1F15; --surface2:#262B1C; --line:#363D28;
@@ -63,7 +65,7 @@
   --good:#8EDB8F; --good-soft:#1B2A1B; --on-good:#0F200F; --press:#0D0F09; --pressh:rgba(255,255,255,.07); --presssh:rgba(0,0,0,.75);
   --warn:#F2994A; --bad:#FF7A6B; --info:#8CC9D6;
   --track:#363D28; --nav:#0F110B; --ctl:#727761;
-  --mod:#C9A0E8; --on-mod:#1C0F26; --mod-soft:#2E2338; --mod-edge:#8E62B3; color-scheme:dark;
+  --mod:#C9A0E8; --on-mod:#1C0F26; --mod-soft:#2E2338; --mod-edge:#8E62B3; --st-soft:#2E1A10; --st-text:#FF9A6A; color-scheme:dark;
 }
 :root[data-tone="dia"]{
   --bg:#F3F4F7; --surface:#FBFBFD; --surface2:#ECEEF3; --line:#D9DDE5;
@@ -104,17 +106,36 @@ p{margin:.4em 0}
 .card.sel{outline:2px solid var(--mod);outline-offset:0}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1}
 .spread{justify-content:space-between}
-/* Botones: mínimo 48 px; principal = Camino .btn.primary (58 px, radio 18) con borde inferior de 3 px */
+/* Botones: mínimo 48 px. Estilo "hundido e integrado al fondo": relieve suave con luz arriba y sombra abajo; al pulsar se hunde (sombra interior, tokens --press/--pressh/--presssh).
+   Principal = Camino .btn.primary (58 px, radio 18) con borde inferior de 3 px. Acciones de Strava = naranja de marca (--st). */
 button,.btn,select,input,textarea{font:inherit}
-button,.btn{min-height:48px;min-width:48px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--ctl);background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px}
-button.pri,.btn.pri{background:var(--mod);color:var(--on-mod);border:0;border-bottom:3px solid var(--mod-edge);min-height:58px;border-radius:18px;font-size:18px;width:100%;padding:0 22px}
-button.pri:active{transform:translateY(2px);border-bottom-width:1px}
+button,.btn{min-height:48px;min-width:48px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--ctl);border-bottom-width:3px;background:linear-gradient(180deg,var(--surface) 0%,var(--surface2) 100%);color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px;line-height:1.2;text-align:center;box-shadow:inset 0 1px 0 var(--pressh),0 3px 8px -3px var(--presssh);transition:transform .08s ease,box-shadow .08s ease,background .08s ease}
+button:active:not(:disabled),.btn:active{transform:translateY(2px);border-bottom-width:1.5px;background:var(--press);box-shadow:inset 0 3px 7px var(--presssh),inset 0 -1px 0 var(--pressh)}
+button.pri,.btn.pri{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0)),var(--mod);color:var(--on-mod);border:0;border-bottom:3px solid var(--mod-edge);min-height:58px;border-radius:18px;font-size:18px;width:100%;padding:0 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 14px -6px var(--presssh)}
+button.pri:active{transform:translateY(2px);border-bottom-width:1px;box-shadow:inset 0 3px 7px rgba(0,0,0,.35)}
 button.sm{min-height:48px}
-button[aria-pressed="true"],button.on{background:var(--mod);color:var(--on-mod);border-color:var(--mod);font-weight:700}
-button:disabled{background:var(--surface2);color:var(--muted);border-color:var(--line);cursor:default}
+button[aria-pressed="true"],button.on{background:var(--mod);color:var(--on-mod);border-color:var(--mod);border-bottom-color:var(--mod-edge);font-weight:700;box-shadow:inset 0 3px 7px rgba(0,0,0,.32),inset 0 -1px 0 rgba(255,255,255,.18)}
+button:disabled{background:var(--surface2);color:var(--muted);border-color:var(--line);box-shadow:none;cursor:default}
 button.pri:disabled{border-bottom:3px solid var(--line)}
-button.ghost{background:transparent;border-color:transparent;color:var(--muted)}
-.tarjeta-btn{width:100%;justify-content:space-between;text-align:left;background:transparent;border:0;padding:0;min-height:56px;border-radius:14px}
+/* Acción de Strava: naranja de marca, relieve con luz arriba, borde inferior y sombra teñida; al pulsar se hunde */
+button.strava,.btn.strava{background:linear-gradient(180deg,var(--st-hi) 0%,var(--st) 52%,var(--st-lo) 100%);color:var(--on-st);border:0;border-bottom:3px solid var(--st-edge);min-height:54px;border-radius:16px;padding:0 22px;font-family:var(--font-d);font-weight:700;font-size:21px;letter-spacing:.02em;text-shadow:0 1px 0 rgba(120,30,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.08),0 7px 14px -7px rgba(252,76,2,.75),0 2px 4px rgba(0,0,0,.18)}
+button.strava:active:not(:disabled),.btn.strava:active{transform:translateY(2px);border-bottom-width:1px;background:linear-gradient(180deg,var(--st-lo) 0%,var(--st) 100%);box-shadow:inset 0 4px 9px rgba(90,20,0,.5),inset 0 -1px 0 rgba(255,255,255,.2)}
+button.strava:disabled{background:var(--surface2);color:var(--muted);border:1.5px solid var(--line);text-shadow:none;box-shadow:none}
+.strava svg.i{width:22px;height:22px}
+.row>button.strava{flex:1 1 220px}
+/* Etiqueta "En Strava": mismo naranja, en tono suave */
+.badge.st{background:var(--st-soft);border:1.5px solid var(--st);color:var(--st-text);font-weight:700;font-size:13px;padding:4px 12px;box-shadow:inset 0 1px 3px var(--presssh);margin:0}
+.badge.st svg.i{width:16px;height:16px}
+/* Fila de acciones de una sesión del historial: estado + acción principal arriba, acción secundaria abajo; todo a ancho completo, sin cortes raros */
+.acciones{display:grid;gap:10px;margin-top:12px}
+.acciones .estado{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.acciones button,.acciones .btn{width:100%}
+button.sec2,.btn.sec2{flex-direction:column;gap:0;min-height:52px;font-size:16px}
+button.sec2 span{display:inline-flex;align-items:center;gap:8px}
+button.ghost:active,.tarjeta-btn:active,nav.bar button:active{background:transparent;box-shadow:none;transform:none}
+button.sec2 small,.btn.sec2 small{display:block;font-size:12px;font-weight:500;color:var(--muted);line-height:1.25}
+button.ghost{background:transparent;border-color:transparent;color:var(--muted);box-shadow:none}
+.tarjeta-btn{box-shadow:none;width:100%;justify-content:space-between;text-align:left;background:transparent;border:0;padding:0;min-height:56px;border-radius:14px}
 select,input[type=text],input[type=url],input[type=password],input[type=number],textarea{min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--ctl);background:var(--surface);color:var(--text);width:100%}
 input[type=file]{width:100%;min-height:48px;padding:10px 0;color:var(--text)}
 input[type=checkbox]{accent-color:var(--mod);flex:none}
@@ -139,7 +160,7 @@ label.row{display:flex}
 /* Navegación inferior: Camino .nav (líneas 122-125): fondo --nav, borde superior, ícono 26 px, etiqueta 12/600, relleno en el activo */
 nav.bar{position:fixed;bottom:0;left:0;right:0;background:var(--nav);border-top:1px solid var(--line);z-index:5;padding:6px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
 nav.bar .inner{display:flex;padding:0}
-nav.bar button{flex:1;flex-direction:column;gap:3px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;min-height:52px;padding:7px 0;border-radius:12px}
+nav.bar button{box-shadow:none;flex:1;flex-direction:column;gap:3px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;min-height:52px;padding:7px 0;border-radius:12px}
 nav.bar button[aria-current="page"]{color:var(--mod);background:transparent;font-weight:700}
 nav.bar button svg.i{width:26px;height:26px}
 nav.bar button[aria-current="page"]::after{content:"";width:22px;height:3px;border-radius:2px;background:var(--mod);margin-top:1px}
@@ -723,6 +744,8 @@ const ICONS = {
   menos: ['<path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/>', '<path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM184,136H72a8,8,0,0,1,0-16H184a8,8,0,0,1,0,16Z"/>'],
   ok: ['<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>', '<path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z"/>'],
   info: ['<path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/>', '<path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"/>'],
+  subir: ['<path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/>', '<path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM88,80h32v64a8,8,0,0,0,16,0V80h32a8,8,0,0,0,5.66-13.66l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,88,80Z"/>'],
+  bajar: ['<path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/>', '<path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,168,96H136V32a8,8,0,0,0-16,0V96H88a8,8,0,0,0-5.66,13.66Z"/>'],
   ext: ['<path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/>', '<path d="M192,136v72a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V80A16,16,0,0,1,48,64h72a8,8,0,0,1,0,16H48V208H176V136a8,8,0,0,1,16,0Zm32-96a8,8,0,0,0-8-8H152a8,8,0,0,0-5.66,13.66L172.69,72l-42.35,42.34a8,8,0,0,0,11.32,11.32L184,83.31l26.34,26.35A8,8,0,0,0,224,104Z"/>'],
 };
 /* Iconos: Phosphor Icons (MIT), rejilla 256, regular; relleno para el estado activo. Mismo criterio que Camino (app.js 45-88). */
@@ -780,7 +803,7 @@ const tonoActual = () => ({ oscuro: 'noche', claro: 'dia' }[D.tema] || (TONOS.so
 /* ---------- Ícono de la app: mano o pie ----------
    APP_BUILD sube con cada actualización, junto con el nombre de la caché en sw.js (ejercicios-proto-vNN).
    Modo «auto»: al detectar una versión nueva alterna mano ↔ pie. Se guarda aparte de los entrenamientos (no entra en el respaldo). */
-const APP_BUILD = 23;
+const APP_BUILD = 24;
 const IK = 'fuerza-icono-v1';
 let IC = { modo: 'auto', build: 0, fig: 'mano' }, icOsc = false;
 try { const g = JSON.parse(localStorage.getItem(IK) || 'null'); if (g && typeof g === 'object') IC = Object.assign(IC, g); } catch (e) { /* nada */ }
@@ -1124,7 +1147,7 @@ function vHistorial() {
     const sg = L.sugerirProgresion(L.seriesPorEjercicio(D.sesiones, e.id), R(), optsProg(e));
     h += '<div class="card"><button class="tarjeta-btn"' + fk('hist', e.id) + '><span><b>' + esc(e.nombre) + '</b><br><span class="sec">' + etiqAccion(sg) + '</span></span></button>' + (sg.alerta ? '<span class="badge sim">' + ic('warn') + 'Aviso de dolor</span>' : '') + '</div>';
   });
-  h += '<h2>Sesiones</h2>' + D.sesiones.slice().reverse().slice(0, 15).map(s => '<div class="card"><b>' + esc(fechaTxt(s.inicio)) + '</b> ' + (s.simulado ? '<span class="badge sim">SIMULADO</span>' : '') + '<br><span class="sec">' + esc(s.nombrePlantilla || '') + ' · RPE ' + esc(s.rpe) + (s.fc ? ' · FC media ' + esc(s.fc.media) + ' lpm' : '') + '</span><div>' + stBoton(s) + '<button' + fk('tcx', s.id) + '>Exportar TCX (Strava, Garmin, intervals.icu)</button></div></div>').join('');
+  h += '<h2>Sesiones</h2>' + D.sesiones.slice().reverse().slice(0, 15).map(s => '<div class="card"><b>' + esc(fechaTxt(s.inicio)) + '</b> ' + (s.simulado ? '<span class="badge sim">SIMULADO</span>' : '') + '<br><span class="sec">' + esc(s.nombrePlantilla || '') + ' · RPE ' + esc(s.rpe) + (s.fc ? ' · FC media ' + esc(s.fc.media) + ' lpm' : '') + '</span><div class="acciones">' + stBoton(s) + '<button class="sec2"' + fk('tcx', s.id) + '><span>' + ic('bajar') + ' Exportar TCX</span><small>Para Strava, Garmin e intervals.icu</small></button></div></div>').join('');
   return h;
 }
 const optsProg = e => (e.dosis_defecto.segundos > 0 && !e.dosis_defecto.reps) ? { modoTiempo: true, objetivoSeg: e.dosis_defecto.segundos } : null;
@@ -1511,9 +1534,9 @@ function stHash() {
 }
 const stBoton = s => {
   const e = s.strava || {};
-  if (e.estado === 'listo') return '<span class="badge">En Strava</span><a class="btn" href="https://www.strava.com/activities/' + esc(e.activityId) + '" target="_blank" rel="noopener">Ver en Strava</a> ';
-  if (e.estado === 'enviando' || e.estado === 'procesando') return '<span class="badge" role="status">Subiendo a Strava…</span> ';
-  return '<button class="sm"' + fk('strava', 'subir:' + s.id) + '>Subir a Strava</button> ' + (e.error ? '<div class="sec" role="status">' + esc(e.error) + '</div>' : '');
+  if (e.estado === 'listo') return '<div class="estado"><span class="badge st">' + ic('ok') + ' En Strava</span></div><a class="btn strava" href="https://www.strava.com/activities/' + esc(e.activityId) + '" target="_blank" rel="noopener">Ver en Strava ' + ic('ext') + '<span class="vh"> (abre Strava en otra pestaña)</span></a>';
+  if (e.estado === 'enviando' || e.estado === 'procesando') return '<div class="estado"><span class="badge st" role="status">Subiendo a Strava…</span></div>';
+  return '<button class="strava"' + fk('strava', 'subir:' + s.id) + '>' + ic('subir') + ' Subir a Strava</button>' + (e.error ? '<div class="sec" role="status">' + esc(e.error) + '</div>' : '');
 };
 function vStravaCard() {
   const est = ST.conectado === true ? 'conectado' + (ST.atleta ? ' como ' + esc(ST.atleta) : '') : ST.conectado === false ? 'sin conectar' : 'sin comprobar';
@@ -1521,7 +1544,7 @@ function vStravaCard() {
     (ST.msg ? '<p class="aviso inf" role="status">' + esc(ST.msg) + '</p>' : '') +
     '<label for="st-url">Dirección del servicio</label><input id="st-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://fuerza-strava.TU-USUARIO.workers.dev" value="' + esc(ST.url) + '" data-st="1">' +
     '<label for="st-clave">Clave de la app</label><input id="st-clave" type="password" autocomplete="off" value="' + esc(ST.clave) + '" data-st="1"><p class="sec">La misma que pusiste como APP_KEY en Cloudflare. Queda solo en este teléfono.</p>' +
-    '<div class="row"><button' + fk('strava', 'probar') + '>Probar conexión</button><button class="sm"' + fk('strava', 'conectar') + '>' + (ST.conectado ? 'Reconectar con Strava' : 'Conectar con Strava') + '</button></div>' +
+    '<div class="row"><button' + fk('strava', 'probar') + '>Probar conexión</button><button class="strava"' + fk('strava', 'conectar') + '>' + (ST.conectado ? 'Reconectar con Strava' : 'Conectar con Strava') + '</button></div>' +
     '<p class="sec">Estado: <b>' + est + '</b></p>' +
     '<button' + fk('strava', 'auto') + ' aria-pressed="' + ST.auto + '">' + (ST.auto ? 'Subir sola al guardar la sesión: activada' : 'Subir sola al guardar la sesión: desactivada') + '</button>' +
     (ST.conectado ? ' <button' + fk('strava', 'desconectar') + '>Desconectar Strava</button>' : '') + '</div>';

@@ -1,5 +1,5 @@
 /* Service worker del prototipo: cache de la cáscara; red primero con respaldo en caché. */
-const CACHE = 'ejercicios-proto-v23';
+const CACHE = 'ejercicios-proto-v24';
 const CASCARA = ['./', './index.html', './manifest.json', './icon.svg', './manifest-pie.json', './icono-mano-claro-64.png', './icono-mano-oscuro-64.png', './icono-pie-claro-64.png', './icono-pie-oscuro-64.png', './icono-mano-oscuro-192.png', './icono-mano-oscuro-512.png', './icono-pie-oscuro-192.png', './icono-pie-oscuro-512.png', './apple-touch-icon-mano.png', './apple-touch-icon-pie.png', './fonts/barlow-latin-400-normal.woff2', './fonts/barlow-latin-500-normal.woff2', './fonts/barlow-latin-600-normal.woff2', './fonts/barlow-condensed-latin-600-normal.woff2', './fonts/barlow-condensed-latin-700-normal.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCARA)).then(() => self.skipWaiting()));
