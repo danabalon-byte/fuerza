@@ -7,7 +7,9 @@
 <title>Fuerza · Plan Illapel</title>
 <meta name="claude:search" content="App de entrenamiento de fuerza en casa para un ciclista: rutinas A, B y C con mancuernas, plan por fecha hasta un desafío de ciclismo, registro de series con peso, repeticiones, esfuerzo y dolor, temporizador de descanso, catálogo de ejercicios con técnica y progresión. Diseño móvil con tonos claro, noche y tierra.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icono-mano-claro-64.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icono-mano-oscuro-64.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon-mano.png">
 <style>
 /* Fuentes propias del repositorio de la app (OFL), por ruta relativa: sin red. Camino pide las mismas familias a Google Fonts. */
 @font-face{font-family:'Barlow';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
@@ -113,7 +115,7 @@ button:disabled{background:var(--surface2);color:var(--muted);border-color:var(-
 button.pri:disabled{border-bottom:3px solid var(--line)}
 button.ghost{background:transparent;border-color:transparent;color:var(--muted)}
 .tarjeta-btn{width:100%;justify-content:space-between;text-align:left;background:transparent;border:0;padding:0;min-height:56px;border-radius:14px}
-select,input[type=text],input[type=number],textarea{min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--ctl);background:var(--surface);color:var(--text);width:100%}
+select,input[type=text],input[type=url],input[type=password],input[type=number],textarea{min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--ctl);background:var(--surface);color:var(--text);width:100%}
 input[type=file]{width:100%;min-height:48px;padding:10px 0;color:var(--text)}
 input[type=checkbox]{accent-color:var(--mod);flex:none}
 label{display:block;font-weight:600;margin:.8em 0 .25em}
@@ -163,7 +165,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:var(-
 .tone .sw i{display:block;flex:1;height:26px}
 .tone small{font-size:12px;font-weight:500;color:var(--muted);display:block}
 .tone[aria-pressed="true"]{background:var(--surface);color:var(--text);border-color:var(--mod);box-shadow:0 0 0 1.5px var(--mod)}
-.tone[aria-pressed="true"] b::after{content:" · activo"}
+.tone[aria-pressed="true"] b::after{content:" · activo"} .tone .ic{display:flex;gap:8px}.tone .ic img{border-radius:10px;border:1px solid var(--line);display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .en-jugar #nav,.en-jugar .topbar{display:none}.en-jugar body,body.en-jugar{padding-bottom:16px}
@@ -775,7 +777,38 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 const TONOS = [{ id: 'auto', n: 'Auto', s: 'Sigue al teléfono', c: ['#F3F4F7', '#0F1115', '#7B3FA0', '#C9A0E8'] }, { id: 'noche', n: 'Noche', s: 'Oscuro, tinta', c: ['#0F1115', '#171A21', '#C9A0E8', '#FF7A3D'] }, { id: 'tierra', n: 'Tierra', s: 'Oscuro, oliva', c: ['#12140E', '#1C1F15', '#C9A0E8', '#E0A93B'] }, { id: 'dia', n: 'Día', s: 'Claro', c: ['#F3F4F7', '#FBFBFD', '#7B3FA0', '#C2410C'] }];
 const tonoActual = () => ({ oscuro: 'noche', claro: 'dia' }[D.tema] || (TONOS.some(t => t.id === D.tema) ? D.tema : 'auto'));
-function aplicarTema() { const t = tonoActual(), r = document.documentElement; if (t === 'auto') r.removeAttribute('data-tone'); else r.dataset.tone = t; const oscuro = t === 'auto' ? !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) : t !== 'dia'; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = oscuro ? '#0F1115' : '#F3F4F7'; }
+/* ---------- Ícono de la app: mano o pie ----------
+   APP_BUILD sube con cada actualización, junto con el nombre de la caché en sw.js (ejercicios-proto-vNN).
+   Modo «auto»: al detectar una versión nueva alterna mano ↔ pie. Se guarda aparte de los entrenamientos (no entra en el respaldo). */
+const APP_BUILD = 21;
+const IK = 'fuerza-icono-v1';
+let IC = { modo: 'auto', build: 0, fig: 'mano' }, icOsc = false;
+try { const g = JSON.parse(localStorage.getItem(IK) || 'null'); if (g && typeof g === 'object') IC = Object.assign(IC, g); } catch (e) { /* nada */ }
+const icGuardar = () => { try { localStorage.setItem(IK, JSON.stringify(IC)); } catch (e) { /* nada */ } };
+function icFigura() {
+  if (IC.modo === 'mano' || IC.modo === 'pie') return IC.modo;
+  if (IC.build !== APP_BUILD) { if (IC.build) IC.fig = IC.fig === 'pie' ? 'mano' : 'pie'; IC.build = APP_BUILD; icGuardar(); }
+  return IC.fig === 'pie' ? 'pie' : 'mano';
+}
+function aplicarIcono(oscuro) {
+  icOsc = !!oscuro; const fig = icFigura();
+  const fv = 'icono-' + fig + '-' + (oscuro ? 'oscuro' : 'claro') + '-64.png'; let L = document.getElementById('favicon');
+  if (!L) { document.querySelectorAll('link[rel=icon]').forEach(x => x.remove()); L = document.createElement('link'); L.id = 'favicon'; L.rel = 'icon'; L.type = 'image/png'; document.head.appendChild(L); }
+  if (L.getAttribute('href') !== fv) L.setAttribute('href', fv);
+  const at = document.querySelector('link[rel=apple-touch-icon]'); if (at) at.setAttribute('href', 'apple-touch-icon-' + fig + '.png');
+  const mf = document.querySelector('link[rel=manifest]'), mh = fig === 'pie' ? 'manifest-pie.json' : 'manifest.json';
+  if (mf && mf.getAttribute('href') !== mh) mf.setAttribute('href', mh);
+}
+function vIconoCard() {
+  const th = f => '<img src="icono-' + f + '-' + (icOsc ? 'oscuro' : 'claro') + '-64.png" alt="" width="40" height="40">';
+  const OPC = [['auto', 'Alternar', 'Cambia entre mano y pie en cada versión nueva', ['mano', 'pie']], ['mano', 'Mano', 'Brazo con el puño en alto', ['mano']], ['pie', 'Pie', 'Pierna empujando', ['pie']]];
+  return '<div class="card"><h3 style="margin-top:0">Ícono de la app</h3><div class="tones" role="group" aria-label="Ícono de la app">' +
+    OPC.map(o => '<button type="button" class="tone"' + fk('icono', o[0]) + ' aria-pressed="' + (IC.modo === o[0]) + '"><span class="ic">' + o[3].map(th).join('') + '</span><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>').join('') +
+    '</div><p class="sec">Ahora se muestra: ' + (icFigura() === 'pie' ? 'pie' : 'mano') + '. El ícono de la pestaña cambia al instante. El de la pantalla de inicio lo actualiza Android cuando revisa la app, y puede tardar (por verificar en tu teléfono).</p></div>';
+}
+function aplicarTema() { const t = tonoActual(), r = document.documentElement; if (t === 'auto') r.removeAttribute('data-tone'); else r.dataset.tone = t; const oscuro = t === 'auto' ? !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) : t !== 'dia'; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = oscuro ? '#0F1115' : '#F3F4F7';
+  aplicarIcono(oscuro); }
+try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => aplicarTema()); } catch (e) {}
 
 /* ---------- Navegación ---------- */
 function ir(p, param, foco = true) { U.pant = p; U.param = param == null ? null : param; U.msg = ''; render(foco); window.scrollTo(0, 0); }
@@ -1061,6 +1094,7 @@ function guardarSesion() {
     ejercicios: Object.keys(ses.reg).map(id => ({ id, series: ses.reg[id] })), rpe: c.rpe, dolorZonas: c.zonas, senales: c.senales, nota: c.nota };
   if (ses.durS) s.durS = ses.durS; if (ses.fc) s.fc = ses.fc;
   D.sesiones.push(s); D.borrador = null; ses = null; mov = null; guardar();
+  if (ST.auto && !s.simulado && stListo()) setTimeout(() => stSubir(s.id, true), 0);
   ir('historial'); U.msg = 'Sesión guardada.'; render(false);
 }
 
@@ -1069,13 +1103,13 @@ function vHistorial() {
   const con = C.ejercicios.filter(e => L.seriesPorEjercicio(D.sesiones, e.id).length);
   let h = '<h1>Historial</h1>' + (U.msg ? '<p class="aviso inf" role="status">' + esc(U.msg) + '</p>' : '');
   if (D.sesiones.some(s => s.simulado)) h += '<p class="aviso"><b>' + ic('warn') + ' SIMULADO.</b> Algunas sesiones se hicieron con el catálogo de ejemplo.</p>';
-  if (!con.length) return h + '<p class="sec">Aún no hay sesiones guardadas. Termina una sesión para ver aquí la progresión.</p>';
-  h += '<h2>Por ejercicio</h2>';
+  if (!D.sesiones.length) return h + '<p class="sec">Aún no hay sesiones guardadas. Termina una sesión para ver aquí la progresión.</p>';
+  if (con.length) h += '<h2>Por ejercicio</h2>';
   con.forEach(e => {
     const sg = L.sugerirProgresion(L.seriesPorEjercicio(D.sesiones, e.id), R(), optsProg(e));
     h += '<div class="card"><button class="tarjeta-btn"' + fk('hist', e.id) + '><span><b>' + esc(e.nombre) + '</b><br><span class="sec">' + etiqAccion(sg) + '</span></span></button>' + (sg.alerta ? '<span class="badge sim">' + ic('warn') + 'Aviso de dolor</span>' : '') + '</div>';
   });
-  h += '<h2>Sesiones</h2>' + D.sesiones.slice().reverse().slice(0, 15).map(s => '<div class="card"><b>' + esc(fechaTxt(s.inicio)) + '</b> ' + (s.simulado ? '<span class="badge sim">SIMULADO</span>' : '') + '<br><span class="sec">' + esc(s.nombrePlantilla || '') + ' · RPE ' + esc(s.rpe) + (s.fc ? ' · FC media ' + esc(s.fc.media) + ' lpm' : '') + '</span><div><button' + fk('tcx', s.id) + '>Exportar TCX (Strava, Garmin, intervals.icu)</button></div></div>').join('');
+  h += '<h2>Sesiones</h2>' + D.sesiones.slice().reverse().slice(0, 15).map(s => '<div class="card"><b>' + esc(fechaTxt(s.inicio)) + '</b> ' + (s.simulado ? '<span class="badge sim">SIMULADO</span>' : '') + '<br><span class="sec">' + esc(s.nombrePlantilla || '') + ' · RPE ' + esc(s.rpe) + (s.fc ? ' · FC media ' + esc(s.fc.media) + ' lpm' : '') + '</span><div>' + stBoton(s) + '<button' + fk('tcx', s.id) + '>Exportar TCX (Strava, Garmin, intervals.icu)</button></div></div>').join('');
   return h;
 }
 const optsProg = e => (e.dosis_defecto.segundos > 0 && !e.dosis_defecto.reps) ? { modoTiempo: true, objetivoSeg: e.dosis_defecto.segundos } : null;
@@ -1099,7 +1133,9 @@ function vAjustes() {
     (L.fasesDe(C.reglas_raw).length ? '<div class="card"><label for="fase">Fase de progresión</label><select id="fase" data-fase="1">' + L.fasesDe(C.reglas_raw).map(f => '<option value="' + esc(f.id) + '"' + (D.fase === f.id ? ' selected' : '') + '>' + esc(f.id + ' · ' + f.nombre + (f.reps ? ' (' + f.reps.join('–') + ' reps)' : '')) + '</option>').join('') + '</select></div>' : '') +
     (C.recursos.length ? '<div class="card"><h3 style="margin-top:0">Recursos generales (equipo)</h3>' + C.recursos.map(r => '<h3>' + esc(r.id.replace(/^general-/, '').replace(/-/g, ' ')) + '</h3>' + (r.nota ? '<p class="sec">' + esc(r.nota) + '</p>' : '') + videosHtml({ id: 'rg-' + r.id, videos: r.videos }) + guiasHtml({ fotos_o_guias: r.fotos_o_guias })).join('') + '</div>' : '') +
     '<div class="card"><h3 style="margin-top:0">Tu equipo: cargas posibles</h3><p class="sec">Set Boomfit: «Barra mancuerna» (barra corta con 2 seguros, ≈1,5 kg, por verificar: pésala) + discos iguales a cada lado. «Barra preolímpica» = las 2 barras de mancuerna unidas con el acople central.</p><p class="sec"><b>Dos mancuernas iguales (kg c/u):</b> ' + Logic.cargasMancuerna(true).map(o => fmtN(o.total)).join(' · ') + '</p><p class="sec"><b>Una mancuerna (kg):</b> ' + Logic.cargasMancuerna(false).map(o => fmtN(o.total)).join(' · ') + '</p></div>' +
+    vIconoCard() +
     '<div class="card"><h3 style="margin-top:0">Pantalla</h3><p class="sec">Evita que el teléfono se bloquee mientras tienes la app abierta, para no perder la sesión.</p><button' + fk('pantalla') + ' aria-pressed="' + (D.pantalla !== false) + '">' + (D.pantalla !== false ? 'Pantalla siempre encendida: activada' : 'Pantalla siempre encendida: desactivada') + '</button></div>' +
+    vStravaCard() +
     '<div class="card"><h3 style="margin-top:0">Respaldo</h3><p class="sec">Sesiones guardadas: <span class="num">' + D.sesiones.length + '</span></p><button' + fk('exportar') + '>Copiar respaldo</button><p class="sec">Copia todas tus sesiones. Pégalas en una nota o envíatelas por mensaje para no perderlas si cambias de teléfono o borras los datos del navegador.</p>' + (U.respaldoTxt ? '<label for="resp">Respaldo (selecciona y copia si el botón no pudo)</label><textarea id="resp" rows="5" readonly>' + esc(U.respaldoTxt) + '</textarea>' : '') + '<label for="pegar">Restaurar: pega aquí un respaldo (se fusiona con lo actual)</label><textarea id="pegar" rows="4" data-pegar="1"></textarea><button' + fk('importar-pegado') + '>Restaurar desde lo pegado</button></div>' +
     '<div class="card"><h3 style="margin-top:0">Catálogo</h3><p class="sec">Fuente actual: ' + esc(fuenteCat) + (C.simulado ? ' · <b>SIMULADO</b>' : '') + ' · ' + C.ejercicios.length + ' ejercicios</p><label for="cat">Cargar catalogo.json desde un archivo</label><input id="cat" type="file" accept="application/json,.json" data-cat="1"></div>' +
     '<div class="card"><h3 style="margin-top:0">Borrar datos</h3><button' + fk('borrar') + '>Borrar historial de este dispositivo</button></div>' +
@@ -1194,17 +1230,62 @@ const vid3dHtml = (id, alt) => VID3D[id] ? '<video class="vid3d" src="' + VID3D[
 
 /* ---------- Pulsómetro por Bluetooth (Web Bluetooth) y exportación TCX ---------- */
 // Web Bluetooth solo funciona en Chrome/Android (o escritorio) con la app abierta por HTTPS (GitHub Pages) o localhost; NO dentro del visor del artefacto.
-const FC = { bpm: 0, m: [], ult: -1, estado: '', dev: null };
+const FC = { bpm: 0, m: [], ult: -1, estado: '', dev: null, manual: false, intentos: 0 };
+// Medición del servicio estándar «heart_rate» (GATT 0x2A37): bit 0 = formato de 8 o 16 bits; bits 1-2 = contacto con la piel (2 = sin contacto).
+function fcLeer(v) {
+  const f = v.getUint8(0);
+  if (((f >> 1) & 3) === 2) { FC.bpm = 0; return; }
+  const b = (f & 1) ? v.getUint16(1, true) : v.getUint8(1);
+  FC.bpm = (b > 0 && b < 250) ? b : 0;
+}
+const fcMedida = e => fcLeer(e.target.value);
+async function fcAbrir(dev) {
+  dev.addEventListener('gattserverdisconnected', fcCaida);
+  const srv = await dev.gatt.connect(), svc = await srv.getPrimaryService('heart_rate'), ch = await svc.getCharacteristic('heart_rate_measurement');
+  ch.addEventListener('characteristicvaluechanged', fcMedida);
+  await ch.startNotifications(); FC.dev = dev; FC.intentos = 0; FC.estado = 'Conectado'; fcUI();
+}
+function fcCaida() {
+  FC.bpm = 0;
+  if (FC.manual || !FC.dev) { FC.estado = 'Pulsómetro desconectado'; fcUI(); return; }
+  fcReconectar();
+}
+// Si la banda se suelta a mitad de la sesión se reintenta sola (4 veces, cada vez esperando más).
+async function fcReconectar() {
+  while (FC.dev && !FC.manual && FC.intentos < 4) {
+    FC.intentos++; FC.estado = 'Reconectando…'; fcUI();
+    await new Promise(r => setTimeout(r, 1500 * FC.intentos));
+    if (FC.manual || (FC.dev.gatt && FC.dev.gatt.connected)) return;
+    try { await fcAbrir(FC.dev); return; } catch (e) { /* reintenta */ }
+  }
+  if (!(FC.dev && FC.dev.gatt && FC.dev.gatt.connected)) { FC.estado = 'Pulsómetro desconectado'; fcUI(); }
+}
 async function fcConectar() {
-  if (!navigator.bluetooth) { FC.estado = 'Sin Bluetooth aquí'; return; }
+  if (!navigator.bluetooth) { FC.estado = 'Sin Bluetooth aquí'; fcUI(); return; }
   try {
-    FC.estado = 'Buscando…';
+    FC.manual = false; FC.estado = 'Buscando…'; fcUI();
+    if (FC.dev) { try { await fcAbrir(FC.dev); return; } catch (e) { /* pide elegir de nuevo */ } }
     const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: ['heart_rate'] }] });
-    dev.addEventListener('gattserverdisconnected', () => { FC.bpm = 0; FC.estado = 'Pulsómetro desconectado'; });
-    const srv = await dev.gatt.connect(), svc = await srv.getPrimaryService('heart_rate'), ch = await svc.getCharacteristic('heart_rate_measurement');
-    ch.addEventListener('characteristicvaluechanged', e => { const v = e.target.value, f = v.getUint8(0); FC.bpm = (f & 1) ? v.getUint16(1, true) : v.getUint8(1); });
-    await ch.startNotifications(); FC.dev = dev; FC.estado = 'Conectado';
+    await fcAbrir(dev);
   } catch (e) { FC.estado = (e && e.name === 'NotFoundError') ? 'Sin selección' : 'No se pudo conectar'; }
+  fcUI();
+}
+// Al comenzar una sesión intenta volver a la banda ya autorizada, sin ventana de elección. getDevices depende de la versión de Chrome: por verificar en el teléfono.
+async function fcSilencioso() {
+  try {
+    if (FC.dev && FC.dev.gatt && FC.dev.gatt.connected) return;
+    FC.manual = false;
+    if (FC.dev) { await fcAbrir(FC.dev); return; }
+    if (!navigator.bluetooth || !navigator.bluetooth.getDevices) return;
+    const ds = await navigator.bluetooth.getDevices(); if (ds.length) await fcAbrir(ds[0]);
+  } catch (e) { /* sin banda cerca: queda el botón Pulsómetro */ }
+}
+// Al terminar se suelta la banda (ahorra su batería); en la próxima sesión se reconecta sin elegir de nuevo.
+function fcSoltar() { FC.manual = true; FC.bpm = 0; try { if (FC.dev && FC.dev.gatt && FC.dev.gatt.connected) FC.dev.gatt.disconnect(); } catch (e) { /* nada */ } FC.estado = ''; }
+function fcUI() {
+  const j = document.getElementById('j-fcb'), r = document.getElementById('r-fcb'), x = FC.bpm > 0 ? FC.bpm + ' lpm' : '';
+  if (j) j.textContent = x ? 'FC ' + x : (FC.estado || 'Pulsómetro');
+  if (r) r.textContent = 'Pulsómetro: ' + (x || FC.estado || 'sin conectar');
 }
 function fcResumen() {
   if (!FC.m.length) return null;
@@ -1229,6 +1310,138 @@ function exportarTcx(id) {
     U.msg = 'Archivo ' + nombre + ' listo. Súbelo en Strava, Garmin Connect o intervals.icu.';
   } catch (e) { U.msg = 'No se pudo generar el archivo.'; }
   render(false);
+}
+
+/* ---------- Strava: subida directa mediante tu propio servicio en Cloudflare (guía: strava/PASO-A-PASO.md) ---------- */
+// La clave de la app se guarda solo en este teléfono, aparte de los datos de entrenamiento: no sale en el respaldo.
+const SK = 'fuerza-strava-v1', stVuelo = new Set();
+const ST = (() => { const b = { url: '', clave: '', auto: true, conectado: null, atleta: '' }; try { return Object.assign(b, JSON.parse(localStorage.getItem(SK) || '{}')); } catch (e) { return b; } })();
+ST.msg = '';
+const stGuardar = () => { try { localStorage.setItem(SK, JSON.stringify({ url: ST.url, clave: ST.clave, auto: ST.auto, conectado: ST.conectado, atleta: ST.atleta })); } catch (e) { /* sin almacenamiento */ } };
+const stListo = () => /^https:\/\/[^\s/]+\.[^\s/]+/.test(ST.url) && ST.clave.length >= 16;
+const stDormir = ms => new Promise(r => setTimeout(r, ms));
+function stLeerCampos() {
+  const u = document.getElementById('st-url'), k = document.getElementById('st-clave');
+  if (u) ST.url = u.value.trim().replace(/\/+$/, '');
+  if (k) ST.clave = k.value.trim();
+  stGuardar();
+}
+async function stFetch(ruta, opc) {
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 25000);
+  try {
+    const r = await fetch(ST.url + ruta, Object.assign({ signal: ac.signal }, opc, { headers: Object.assign({ 'x-app-key': ST.clave }, opc && opc.body ? { 'content-type': 'application/json' } : {}) }));
+    return { s: r.status, j: await r.json().catch(() => ({})) };
+  } catch (e) { return { s: 0, j: { error: 'sin_red' } }; } finally { clearTimeout(to); }
+}
+// Fuerza y activación = WeightTraining; movilidad, pre/post salida y recuperación = Workout (valores de sport_type de Strava).
+const stTipo = s => /movilidad|pre-salida|post-salida|recuper|en-ruta/i.test((s.plantillaId || '') + ' ' + (s.nombrePlantilla || '')) ? 'Workout' : 'WeightTraining';
+function stDescripcion(s) {
+  const ls = [];
+  (s.ejercicios || []).forEach(x => {
+    const e = ej(x.id), sr = x.series || []; if (!e || !sr.length) return;
+    const kg = Math.max.apply(null, sr.map(z => z.peso || 0)), z0 = sr[0];
+    ls.push('• ' + e.nombre + ': ' + sr.length + ' × ' + (z0.reps ? z0.reps + ' rep' : (z0.seg || 0) + ' s') + (kg > 0 ? ' · ' + fmtN(kg) + ' kg' : ''));
+  });
+  const fc = s.fc ? ' · FC media ' + s.fc.media + ' lpm, máx. ' + s.fc.max : '';
+  return [ls.join('\n'), 'RPE ' + (s.rpe == null ? '—' : s.rpe) + fc, 'Registrado con la app Fuerza' + (s.simulado ? ' (catálogo SIMULADO)' : '') + '.'].filter(Boolean).join('\n\n');
+}
+// Traduce la respuesta del servicio a un estado guardable en la sesión.
+function stResultado(r) {
+  if (r.s === 0) return { estado: 'pendiente', error: 'Sin conexión: se reintenta sola.' };
+  if (r.s === 401) return { estado: 'error', error: 'La clave de la app no coincide con la del servicio.' };
+  if (r.s === 409) { ST.conectado = false; stGuardar(); return { estado: 'error', error: r.j.error === 'no_conectado' ? 'Strava no está conectado: usa «Conectar con Strava» en Datos.' : (r.j.detalle || 'Vuelve a conectar Strava en Datos.') }; }
+  if (r.s === 429) return { estado: 'pendiente', error: 'Strava pide esperar; se reintenta sola.' };
+  if (r.s >= 400) return { estado: 'error', error: r.j.detalle || 'El servicio no pudo subir la sesión.' };
+  if (r.j.estado === 'listo' && /^\d+$/.test(String(r.j.activityId))) return { estado: 'listo', activityId: String(r.j.activityId), duplicada: !!r.j.duplicada, ts: Date.now() };
+  if (r.j.estado === 'procesando') return { estado: 'procesando', uploadId: String(r.j.uploadId || '') };
+  return { estado: 'error', error: r.j.error || 'Strava rechazó el archivo.' };
+}
+async function stSondear(s) {
+  for (let k = 0; k < 6 && s.strava && s.strava.estado === 'procesando' && s.strava.uploadId; k++) {
+    await stDormir(1500);
+    const r = await stFetch('/subida/' + encodeURIComponent(s.strava.uploadId), { method: 'GET' });
+    const n = stResultado(r); if (n.estado !== 'procesando' || r.s !== 200) s.strava = n.estado === 'pendiente' ? s.strava : n;
+  }
+}
+function stAviso(s) {
+  const e = s.strava || {};
+  U.msg = e.estado === 'listo' ? (e.duplicada ? 'Esa sesión ya estaba en Strava.' : 'Sesión subida a Strava.') : e.estado === 'procesando' ? 'Strava la está procesando; se confirma sola.' : (e.error || '');
+  if (['historial', 'ajustes'].includes(U.pant)) render(false);
+}
+async function stSubir(id, auto) {
+  const s = D.sesiones.find(x => x.id === id); if (!s || stVuelo.has(id)) return;
+  if (s.strava && s.strava.estado === 'listo') return;
+  if (!stListo()) { if (!auto) { U.msg = 'Configura Strava en la pestaña Datos (dirección del servicio y clave).'; render(false); } return; }
+  if (!auto && s.simulado && !confirm('Esta sesión es SIMULADA (catálogo de ejemplo). ¿Subirla igual a Strava?')) return;
+  stVuelo.add(id); s.strava = { estado: 'enviando' }; guardar(); if (U.pant === 'historial') render(false);
+  try {
+    const r = await stFetch('/subir', { method: 'POST', body: JSON.stringify({ tcx: tcxDe(s), nombre: 'Fuerza · ' + (s.nombrePlantilla || 'Sesión'), descripcion: stDescripcion(s), externalId: 'fuerza-' + s.id, tipo: stTipo(s) }) });
+    s.strava = stResultado(r);
+    if (s.strava.estado === 'procesando') await stSondear(s);
+  } finally { stVuelo.delete(id); guardar(); }
+  stAviso(s);
+}
+// Al abrir la app y al volver la red: reintenta lo que quedó pendiente o en proceso.
+function stReintentar() {
+  if (!stListo()) return;
+  D.sesiones.forEach(s => {
+    const e = s.strava; if (!e || stVuelo.has(s.id)) return;
+    if (e.estado === 'pendiente' || e.estado === 'enviando') stSubir(s.id, true);
+    else if (e.estado === 'procesando') { stVuelo.add(s.id); stSondear(s).finally(() => { stVuelo.delete(s.id); guardar(); if (U.pant === 'historial') render(false); }); }
+  });
+}
+async function stProbar() {
+  if (!stListo()) { ST.msg = 'Escribe la dirección del servicio (https://…) y la clave (mínimo 16 caracteres).'; render(false); return; }
+  ST.msg = 'Probando…'; render(false);
+  const r = await stFetch('/estado', { method: 'GET' });
+  if (r.s === 200 && r.j.ok) { ST.conectado = !!r.j.conectado; ST.atleta = r.j.atleta || ''; ST.msg = r.j.conectado ? 'Servicio listo y Strava conectado' + (ST.atleta ? ' como ' + ST.atleta : '') + '.' : 'Servicio listo. Falta conectar tu cuenta de Strava.'; }
+  else if (r.s === 401) { ST.msg = 'La clave no coincide con la del servicio (APP_KEY).'; }
+  else if (r.s === 0) { ST.msg = 'No se pudo llegar al servicio. Revisa la dirección y la conexión a internet.'; }
+  else ST.msg = 'El servicio respondió con un error (' + r.s + ').';
+  stGuardar(); render(false);
+}
+async function stConectar() {
+  if (!stListo()) { ST.msg = 'Primero escribe la dirección del servicio y la clave.'; render(false); return; }
+  const r = await stFetch('/auth/inicio', { method: 'POST', body: '{}' });
+  if (r.s === 200 && /^https:\/\/www\.strava\.com\/oauth\/authorize\?/.test(r.j.url || '')) { stGuardar(); location.href = r.j.url; return; }
+  ST.msg = r.s === 401 ? 'La clave no coincide con la del servicio (APP_KEY).' : r.s === 0 ? 'No se pudo llegar al servicio.' : (r.j.error || 'No se pudo iniciar la conexión.'); render(false);
+}
+async function stDesconectar() {
+  if (!confirm('¿Desconectar Strava? Las actividades ya subidas se quedan en Strava.')) return;
+  const r = await stFetch('/desconectar', { method: 'POST', body: '{}' });
+  if (r.s === 200) { ST.conectado = false; ST.atleta = ''; ST.msg = 'Strava desconectado.'; } else ST.msg = 'No se pudo desconectar (' + r.s + ').';
+  stGuardar(); render(false);
+}
+function stEvento(v) {
+  stLeerCampos();
+  if (v === 'probar') stProbar(); else if (v === 'conectar') stConectar(); else if (v === 'desconectar') stDesconectar();
+  else if (v === 'auto') { ST.auto = !ST.auto; stGuardar(); render(false); }
+  else if (v.startsWith('subir:')) stSubir(v.slice(6));
+}
+// Vuelta desde Strava: el servicio redirige a la app con #strava=ok o #strava=error&m=…
+function stHash() {
+  const m = /^#strava=(ok|error)(?:&m=(.*))?$/.exec(location.hash); if (!m) return false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* nada */ }
+  let txt = 'error'; try { txt = decodeURIComponent(m[2] || 'error'); } catch (e) { /* queda genérico */ }
+  ST.conectado = m[1] === 'ok'; ST.msg = ST.conectado ? 'Strava conectado. Ya puedes subir tus sesiones.' : 'No se pudo conectar: ' + txt;
+  stGuardar(); U.pant = 'ajustes'; return ST.conectado;
+}
+const stBoton = s => {
+  const e = s.strava || {};
+  if (e.estado === 'listo') return '<span class="badge">En Strava</span><a class="btn" href="https://www.strava.com/activities/' + esc(e.activityId) + '" target="_blank" rel="noopener">Ver en Strava</a> ';
+  if (e.estado === 'enviando' || e.estado === 'procesando') return '<span class="badge" role="status">Subiendo a Strava…</span> ';
+  return '<button class="sm"' + fk('strava', 'subir:' + s.id) + '>Subir a Strava</button> ' + (e.error ? '<div class="sec" role="status">' + esc(e.error) + '</div>' : '');
+};
+function vStravaCard() {
+  const est = ST.conectado === true ? 'conectado' + (ST.atleta ? ' como ' + esc(ST.atleta) : '') : ST.conectado === false ? 'sin conectar' : 'sin comprobar';
+  return '<div class="card"><h3 style="margin-top:0">Strava</h3><p class="sec">Sube cada sesión (fuerza y movilidad) directo a Strava. Necesita tu servicio propio en Cloudflare; el paso a paso está en el archivo PASO-A-PASO-strava.md.</p>' +
+    (ST.msg ? '<p class="aviso inf" role="status">' + esc(ST.msg) + '</p>' : '') +
+    '<label for="st-url">Dirección del servicio</label><input id="st-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://fuerza-strava.TU-USUARIO.workers.dev" value="' + esc(ST.url) + '" data-st="1">' +
+    '<label for="st-clave">Clave de la app</label><input id="st-clave" type="password" autocomplete="off" value="' + esc(ST.clave) + '" data-st="1"><p class="sec">La misma que pusiste como APP_KEY en Cloudflare. Queda solo en este teléfono.</p>' +
+    '<div class="row"><button' + fk('strava', 'probar') + '>Probar conexión</button><button class="sm"' + fk('strava', 'conectar') + '>' + (ST.conectado ? 'Reconectar con Strava' : 'Conectar con Strava') + '</button></div>' +
+    '<p class="sec">Estado: <b>' + est + '</b></p>' +
+    '<button' + fk('strava', 'auto') + ' aria-pressed="' + ST.auto + '">' + (ST.auto ? 'Subir sola al guardar la sesión: activada' : 'Subir sola al guardar la sesión: desactivada') + '</button>' +
+    (ST.conectado ? ' <button' + fk('strava', 'desconectar') + '>Desconectar Strava</button>' : '') + '</div>';
 }
 
 /* ---------- Rutina desplegada y reproductor ---------- */
@@ -1260,7 +1473,7 @@ function vRutina() {
   const its = itemsDe(p), segs = L.armarSegmentos(its), tot = L.duracionTotal(segs);
   let h = '<h1>' + esc(p.nombre) + '</h1>' + banSim() + '<p class="sec">' + esc(p.objetivo || '') + '</p>' +
     '<p class="row" style="gap:8px"><span class="badge">' + mmss(tot) + ' min corridos</span><span class="badge">' + its.length + ' ejercicios</span></p>' +
-    '<button class="pri"' + fk('j', 'ini') + '>' + ic('play') + ' Comenzar</button><p class="sec">Corre sola: cuenta regresiva, voz y pitidos. Puedes pausar en cualquier momento.</p>';
+    '<p><button id="r-fcb"' + fk('j', 'fcr') + '>Pulsómetro: ' + esc(FC.bpm > 0 ? FC.bpm + ' lpm' : (FC.estado || 'sin conectar')) + '</button></p><button class="pri"' + fk('j', 'ini') + '>' + ic('play') + ' Comenzar</button><p class="sec">Corre sola: cuenta regresiva, voz y pitidos. Puedes pausar en cualquier momento.</p>';
   its.forEach((it, k) => {
     const f = figDe(it.ej.id), d = it.dosis, c = (d.por_lado ? ' por lado' : '');
     h += '<div class="card rut-it"><div>' + (VID3D[it.ej.id] ? vid3dHtml(it.ej.id, f && f.alt) : f ? figSvg(f, 1, d.peso_kg) : '') + '</div><div><div class="rut-n">' + (k + 1) + ' DE ' + its.length + '</div><h3 style="margin:2px 0">' + esc(it.ej.nombre) + '</h3><div><b>' + esc(dosisTxt(null, d)) + c + '</b> · <b style="color:var(--mod)">' + esc(kgTxt(d.peso_kg)) + '</b></div><div class="sec">' + esc(d.nota || (it.ej.indicaciones[0] || '')) + '</div>' + (armadoTxt(it.ej.id, d.peso_kg) ? '<div class="sec"><b>' + esc(armadoTxt(it.ej.id, d.peso_kg)) + '</b></div>' : '') + (APOYO[it.ej.id] ? '<div class="sec">' + esc(APOYO[it.ej.id]) + '</div>' : '') + '</div></div>';
@@ -1288,7 +1501,7 @@ function iniciarJuego(p) {
   const over = {}; its.forEach(x => { over[x.ej.id] = x.dosis; });
   ses = { id: 's' + Date.now().toString(36), inicio: new Date().toISOString(), plantillaId: p.id, nombrePlantilla: p.nombre, ids: its.map(x => x.ej.id), over, idx: 0, reg: {}, simulado: !!C.simulado, guiada: true };
   FC.m = []; FC.ult = -1; P = { segs, its, total: L.duracionTotal(segs), t: 0, i: -1, corriendo: true, last: performance.now(), hechos: [], saltado: false, ultSeg: -1, mitad: false, fin: false };
-  pedirWake(); ir('jugar'); clearInterval(tick); tick = setInterval(jTick, 100); requestAnimationFrame(jFig);
+  fcSilencioso(); pedirWake(); ir('jugar'); clearInterval(tick); tick = setInterval(jTick, 100); requestAnimationFrame(jFig);
 }
 function jTexto(s) {
   const kg = s.peso > 0 ? ', ' + String(s.peso).replace('.', ',') + ' kilos' : '', lado = s.lado ? 'lado ' + s.lado : '';
@@ -1392,7 +1605,7 @@ function jFin() {
       if (n >= lados) (porId[x.ej.id] = porId[x.ej.id] || []).push({ peso: d.peso_kg || 0, reps: d.segundos > 0 ? 0 : (d.reps || 0), seg: d.segundos > 0 ? d.segundos : undefined, rir: 2, dolor: 0 });
     }
   });
-  ses.reg = porId; ses.porPlan = true; ses.durS = Math.round(P.t); ses.fc = fcResumen();
+  ses.reg = porId; ses.porPlan = true; ses.durS = Math.round(P.t); ses.fc = fcResumen(); fcSoltar();
   Object.keys(porId).forEach(id => { const u = porId[id][porId[id].length - 1]; D.ultimo[id] = { peso: u.peso, reps: u.reps }; });
   P = null; soltarWake(); vibrar([300, 100, 300]); decir('Sesión completa. Buen trabajo.');
   terminarSesion();
@@ -1407,6 +1620,7 @@ function jEvento(v) {
   else if (v === 'sig') jSaltar(1);
   else if (v === 'voz') { vozOn = !vozOn; if (!vozOn) { try { speechSynthesis.cancel(); } catch (e) { /* nada */ } } render(false); jDibujarFijo(); }
   else if (v === 'fc') { fcConectar().then(() => jFig2()); }
+  else if (v === 'fcr') { fcConectar().then(fcUI); }
   else if (v === 'salir') jSalir();
 }
 function jFig2() { const e = document.getElementById('j-fcb'); if (e) e.textContent = FC.bpm > 0 ? 'FC ' + FC.bpm + ' lpm' : (FC.estado || 'Pulsómetro'); }
@@ -1435,6 +1649,7 @@ document.addEventListener('click', ev => {
     case 'dia': ir('dia', v); break;
     case 'j': jEvento(v); break;
     case 'tcx': exportarTcx(v); break;
+    case 'strava': stEvento(v); break;
     case 'iniciar': { const p = C.plantillas_rutina.find(x => x.id === U.plantilla); if (p) iniciarSesion(p.items, p); break; }
     case 'solo': iniciarSesion([{ id: v }], null); break;
     case 'detalle': ir('detalle', v); break;
@@ -1461,6 +1676,7 @@ document.addEventListener('click', ev => {
     case 'guardar-ses': guardarSesion(); break;
     case 'pantalla': D.pantalla = D.pantalla === false; guardar(); if (D.pantalla) pedirWake(); else if (!ses && !mov) soltarWake(true); render(false); break;
     case 'tema': D.tema = v; aplicarTema(); guardar(); render(false); break;
+    case 'icono': { const f = icFigura(); IC.modo = v; if (v === 'auto') { IC.fig = f; IC.build = APP_BUILD; } icGuardar(); aplicarTema(); render(false); break; }
     case 'exportar': exportar(); break;
     case 'importar-pegado': importarPegado(); break;
     case 'borrar': if (confirm('Se borrará el historial de este dispositivo. Esto no se puede deshacer. ¿Continuar?')) { D = datosVacios(); aplicarTema(); guardar(); U.msg = 'Historial borrado.'; render(false); } break;
@@ -1471,6 +1687,7 @@ document.addEventListener('change', ev => {
   if (t.dataset.filtro) { U.fil[t.dataset.filtro] = t.type === 'checkbox' ? t.checked : t.value; render(false); const el = document.querySelector('[data-filtro="' + t.dataset.filtro + '"]'); if (el) el.focus(); }
   else if (t.dataset.zona) { ses.cierre.zonas[t.dataset.zona] = +t.value; if (!+t.value) delete ses.cierre.zonas[t.dataset.zona]; render(false); const el = [...document.querySelectorAll('[data-zona]')].find(x => x.dataset.zona === t.dataset.zona); if (el) el.focus(); }
   else if (t.dataset.senal) { const s = t.dataset.senal, a = ses.cierre.senales; if (t.checked) { if (!a.includes(s)) a.push(s); } else ses.cierre.senales = a.filter(x => x !== s); render(false); const el = [...document.querySelectorAll('[data-senal]')].find(x => x.dataset.senal === s); if (el) el.focus(); }
+  else if (t.dataset.st) stLeerCampos();
   else if (t.dataset.fase) { D.fase = t.value; guardar(); U.msg = 'Fase ' + t.value + ' activa.'; render(false); }
   else if (t.dataset.imp && t.files[0]) leerArchivo(t.files[0], obj => {
     if (!L.validarDatos(obj)) { U.msg = 'El archivo no tiene el formato esperado.'; render(false); return; }
@@ -1499,7 +1716,10 @@ setInterval(() => {
 /* ---------- Arranque ---------- */
 aplicarTema();
 cargarEmbebido();
+const stVuelta = stHash();
 render(true);
+if (stVuelta) stProbar();
+setTimeout(stReintentar, 2500); window.addEventListener('online', stReintentar);
 if (D.pantalla !== false) pedirWake();
 intentarExterno().then(ok => { if (ok) { U.plantilla = null; if (!ses && !mov) render(false); } });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { /* sin SW */ });

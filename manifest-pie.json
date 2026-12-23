@@ -1,0 +1,32 @@
+{
+ "name": "Fuerza · Plan Illapel",
+ "short_name": "Ejercicios",
+ "description": "Rutinas de fuerza en casa, core y movilidad del plan hacia el Desafío Mar a Cordillera.",
+ "lang": "es",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0F1115",
+ "theme_color": "#0F1115",
+ "icons": [
+  {
+   "src": "icono-pie-oscuro-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-pie-oscuro-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-pie-oscuro-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
