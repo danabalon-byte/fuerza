@@ -1700,13 +1700,11 @@
   },
   {
    "id": "chest-opening-low",
-   "nombre": "Apertura de pecho con brazo bajo",
+   "nombre": "Apertura de pecho con brazos atrás (de pie)",
    "categoria": "elongacion",
    "region": "pecho (pectoral mayor y menor), hombro anterior",
    "tipo": "estatico",
-   "equipo": [
-    "pared o marco de puerta"
-   ],
+   "equipo": [],
    "nivel": "principiante",
    "dosis_defecto": {
     "series": 2,
@@ -1716,27 +1714,27 @@
     "descanso_s": 10
    },
    "indicaciones": [
-    "Antebrazo apoyado en un marco de puerta con el brazo bajo (45-60° de abducción, codo bajo el hombro).",
-    "Da medio paso adelante y gira suavemente el pecho al lado contrario.",
-    "Intensidad 3-4/10; tensión en el pecho, no dolor en el hombro.",
-    "Hombro abajo y atrás, sin encoger."
+    "De pie, pies al ancho de caderas y rodillas suaves.",
+    "Lleva ambas manos detrás de la cadera, brazos bajos.",
+    "Lleva los hombros atrás y abajo y abre el pecho, sin arquear la zona lumbar.",
+    "Intensidad 3-4/10; tensión en el pecho, no dolor en el hombro."
    ],
    "errores_comunes": [
-    "Brazo a 90° o más (posición de riesgo para el hombro).",
-    "Forzar la rotación externa.",
-    "Avanzar el cuerpo con brusquedad."
+    "Subir los brazos hacia atrás hasta sentir el hombro.",
+    "Encoger los hombros.",
+    "Arquear la zona lumbar."
    ],
    "respiracion": "Respiración lenta; en cada exhalación relajar sin aumentar el rango.",
-   "regresion": "Ambas manos detrás de la cadera con hombros atrás (sin carga) o acostado sobre una toalla enrollada a lo largo de la columna.",
-   "progresion": "Mayor duración (meta ≥5 min/semana), no mayor ángulo de brazo.",
+   "regresion": "Solo juntar los omóplatos, con los brazos relajados.",
+   "progresion": "Mayor duración (meta ≥5 min/semana), sin subir los brazos.",
    "precaucion_hombro": true,
-   "nota_hombro": "Brazo bajo a 45-60°: no subir a 90° ni a 'posición de candelabro'. Intensidad máxima 3-4/10. Suspender si aparece dolor en el frente del hombro.",
+   "nota_hombro": "Brazos bajos, sin forzar. Intensidad máxima 3-4/10. Suspender si aparece dolor en el frente del hombro.",
    "contraindicaciones": "Inestabilidad de hombro conocida: consultar antes.",
    "momento": [
     "despues",
     "ruta"
    ],
-   "alternativa_en_casa": "Marco de puerta o esquina de pared.",
+   "alternativa_en_casa": "No requiere equipo.",
    "media": {
     "video_url": null,
     "imagen_url": null,
@@ -1767,7 +1765,7 @@
   },
   {
    "id": "figure-4",
-   "nombre": "Elongación figura 4 (glúteo/piriforme)",
+   "nombre": "Elongación figura 4 de pie (glúteo/piriforme)",
    "categoria": "elongacion",
    "region": "glúteos, rotadores de cadera",
    "tipo": "estatico",
@@ -1781,26 +1779,26 @@
     "descanso_s": 10
    },
    "indicaciones": [
-    "Acostado boca arriba, tobillo sobre la rodilla contraria.",
-    "Toma el muslo de la pierna de apoyo y acércalo al pecho.",
-    "Mantén la cabeza y los hombros en el suelo.",
+    "De pie, con una mano en la pared o en la bicicleta si necesitas equilibrio.",
+    "Cruza un tobillo sobre la rodilla contraria.",
+    "Lleva la cadera atrás y abajo, como para sentarte, con la espalda recta.",
     "Intensidad 3-4/10 en el glúteo."
    ],
    "errores_comunes": [
-    "Tirar con los hombros despegando la cabeza.",
+    "Curvar la espalda para bajar más.",
     "Dolor en la rodilla cruzada.",
     "Contener la respiración."
    ],
    "respiracion": "Respiración lenta.",
-   "regresion": "Pie de apoyo en el suelo o sentado en una silla con el tobillo sobre la rodilla.",
-   "progresion": "Acercar más la pierna o inclinar el tronco (versión en silla).",
+   "regresion": "Sentado en una silla con el tobillo sobre la rodilla.",
+   "progresion": "Bajar un poco más la cadera, sin perder el equilibrio.",
    "precaucion_hombro": false,
-   "nota_hombro": "Si tomar el muslo molesta el hombro, usar una toalla o la versión en silla.",
+   "nota_hombro": "El apoyo de la mano es solo para el equilibrio, sin cargar el hombro.",
    "contraindicaciones": "Dolor de rodilla: reducir el cruce. Prótesis de cadera: consultar.",
    "momento": [
     "despues"
    ],
-   "alternativa_en_casa": "Versión sentada en silla.",
+   "alternativa_en_casa": "Versión sentada en silla, o acostado boca arriba.",
    "media": {
     "video_url": null,
     "imagen_url": null,
