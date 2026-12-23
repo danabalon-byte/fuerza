@@ -780,7 +780,7 @@ const tonoActual = () => ({ oscuro: 'noche', claro: 'dia' }[D.tema] || (TONOS.so
 /* ---------- Ícono de la app: mano o pie ----------
    APP_BUILD sube con cada actualización, junto con el nombre de la caché en sw.js (ejercicios-proto-vNN).
    Modo «auto»: al detectar una versión nueva alterna mano ↔ pie. Se guarda aparte de los entrenamientos (no entra en el respaldo). */
-const APP_BUILD = 21;
+const APP_BUILD = 22;
 const IK = 'fuerza-icono-v1';
 let IC = { modo: 'auto', build: 0, fig: 'mano' }, icOsc = false;
 try { const g = JSON.parse(localStorage.getItem(IK) || 'null'); if (g && typeof g === 'object') IC = Object.assign(IC, g); } catch (e) { /* nada */ }
@@ -1301,6 +1301,72 @@ function tcxDe(s) {
     '<Lap StartTime="' + ini.toISOString() + '"><TotalTimeSeconds>' + dur + '</TotalTimeSeconds><DistanceMeters>0</DistanceMeters>' + (s.fc ? '<AverageHeartRateBpm><Value>' + s.fc.media + '</Value></AverageHeartRateBpm><MaximumHeartRateBpm><Value>' + s.fc.max + '</Value></MaximumHeartRateBpm>' : '') +
     '<Calories>0</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>' + pts + '</Track></Lap><Notes>' + esc(nota) + '</Notes></Activity></Activities></TrainingCenterDatabase>';
 }
+// ---- Archivo .fit con series (Strava lo lee como registro de fuerza: ejercicios, series, repeticiones, kg, volumen y mapa muscular) ----
+// Categorías de ejercicio del perfil FIT de Garmin (exerciseCategory). Movilidad y elongación van como 31 (warmUp).
+const FIT_CAT = {
+  'goblet-squat': 28, 'bulgarian-split-squat': 17, 'step-up': 17, 'romanian-deadlift': 8, 'single-leg-glute-bridge': 10, 'hip-thrust': 10,
+  'one-arm-row': 23, 'calf-raise-unilateral': 1, 'prone-back-extension': 13, 'ytw': 25, 'wall-slide': 25, 'plank': 19, 'side-plank': 19,
+  'bird-dog': 11, 'dead-bug': 11, 'hip-circles': 11, 'pallof-press': 5
+};
+const fitCat = id => FIT_CAT[id] != null ? FIT_CAT[id] : 31;
+function fitDe(s) {
+  const EPOCH = 631065600, seg = ms => Math.max(0, Math.round(ms / 1000) - EPOCH);
+  const ini = new Date(s.inicio).getTime(), dur = Math.max(1, Math.round(s.durS || (new Date(s.fin) - ini) / 1000));
+  const out = []; let defs = {};
+  const u8 = v => out.push(v & 255), u16 = v => { u8(v); u8(v >> 8); }, u32 = v => { u16(v); u16(v >>> 16); };
+  const TIPO = { e: [0x00, 1, u8], b: [0x02, 1, u8], h: [0x84, 2, u16], w: [0x86, 4, u32], z: [0x8C, 4, u32] };
+  // Cada mensaje: [número global, campos [num, tipo]], todos los valores van en el orden de los campos.
+  const MSG = {
+    file_id: [0, [[0, 'e'], [1, 'h'], [2, 'h'], [3, 'z'], [4, 'w']]],
+    event: [21, [[253, 'w'], [0, 'e'], [1, 'e']]],
+    record: [20, [[253, 'w'], [3, 'b']]],
+    set: [225, [[253, 'w'], [0, 'w'], [3, 'h'], [4, 'h'], [5, 'b'], [6, 'w'], [7, 'h'], [254, 'h']]],
+    lap: [19, [[253, 'w'], [2, 'w'], [7, 'w'], [8, 'w'], [15, 'b'], [16, 'b'], [25, 'e'], [39, 'e'], [254, 'h']]],
+    session: [18, [[253, 'w'], [2, 'w'], [7, 'w'], [8, 'w'], [16, 'b'], [17, 'b'], [5, 'e'], [6, 'e'], [25, 'h'], [26, 'h'], [0, 'e'], [1, 'e'], [254, 'h']]],
+    activity: [34, [[253, 'w'], [0, 'w'], [1, 'h'], [2, 'e'], [3, 'e'], [4, 'e']]]
+  };
+  const LOCAL = Object.keys(MSG);
+  const msg = (nombre, vals) => {
+    const m = MSG[nombre], loc = LOCAL.indexOf(nombre);
+    if (!defs[nombre]) {
+      defs[nombre] = 1; u8(0x40 | loc); u8(0); u8(0); u16(m[0]); u8(m[1].length);
+      m[1].forEach(f => { u8(f[0]); u8(TIPO[f[1]][1]); u8(TIPO[f[1]][0]); });
+    }
+    u8(loc); m[1].forEach((f, k) => TIPO[f[1]][2](vals[k]));
+  };
+  const T = t => seg(ini + t * 1000), FF = 0xFFFFFFFF;
+  msg('file_id', [4, 255, 0, 1, T(0)]);
+  msg('event', [T(0), 0, 0]);
+  const fc = s.fc || {}, m = fc.muestras || [];
+  m.forEach(x => { if (x[1] > 0) msg('record', [T(x[0]), Math.min(255, x[1])]); });
+  // Duración de cada serie: por tiempo si es isométrica; por repeticiones (≈3 s cada una) si no. El resto del tiempo se reparte como descanso.
+  const sets = [];
+  (s.ejercicios || []).forEach(x => (x.series || []).forEach(z => {
+    const tiempo = !(z.reps > 0) && z.seg > 0;
+    sets.push({ cat: fitCat(x.id), reps: tiempo ? 0xFFFF : Math.round(z.reps || 0), kg: Math.round((z.peso || 0) * 16), d: tiempo ? z.seg : Math.max(10, (z.reps || 0) * 3) });
+  }));
+  let act = sets.reduce((a, z) => a + z.d, 0); const k = act > dur * 0.9 ? dur * 0.9 / act : 1;
+  const desc = sets.length ? Math.max(0, (dur - act * k) / (sets.length + 1)) : 0;
+  let cur = desc, idx = 0;
+  sets.forEach(z => {
+    const d = z.d * k;
+    msg('set', [T(cur + d), Math.round(d * 1000), z.reps, z.kg, 1, T(cur), z.cat, idx++]);
+    cur += d;
+    if (desc >= 1) { msg('set', [T(cur + desc), Math.round(desc * 1000), 0xFFFF, 0xFFFF, 0, T(cur), 0xFFFF, idx++]); cur += desc; }
+  });
+  msg('event', [T(dur), 0, 4]);
+  const sub = x => x > 0 ? x : 0xFF;
+  msg('lap', [T(dur), T(0), dur * 1000, dur * 1000, sub(fc.media), sub(fc.max), 10, 20, 0]);
+  msg('session', [T(dur), T(0), dur * 1000, dur * 1000, sub(fc.media), sub(fc.max), 10, 20, 0, 1, 8, 1, 0]);
+  msg('activity', [T(dur), dur * 1000, 1, 0, 26, 1]);
+  const cuerpo = out.slice(); out.length = 0;
+  const crc = bytes => { const tb = [0x0000, 0xCC01, 0xD801, 0x1400, 0xF001, 0x3C00, 0x2800, 0xE401, 0xA001, 0x6C00, 0x7800, 0xB401, 0x5000, 0x9C01, 0x8801, 0x4400]; let c = 0; bytes.forEach(b => { let x = tb[c & 15]; c = (c >> 4) & 0x0FFF; c = c ^ x ^ tb[b & 15]; x = tb[c & 15]; c = (c >> 4) & 0x0FFF; c = c ^ x ^ tb[(b >> 4) & 15]; }); return c; };
+  u8(14); u8(0x20); u16(21223); u32(cuerpo.length); u8(0x2E); u8(0x46); u8(0x49); u8(0x54);
+  const cab = out.slice(); u16(crc(cab));
+  const todo = out.concat(cuerpo); const c = crc(todo); todo.push(c & 255, c >> 8);
+  return new Uint8Array(todo);
+}
+const b64De = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); };
 function exportarTcx(id) {
   const s = D.sesiones.find(x => x.id === id); if (!s) return;
   const nombre = 'fuerza-' + String(s.inicio).slice(0, 10) + '.tcx';
@@ -1368,6 +1434,8 @@ function stAviso(s) {
   U.msg = e.estado === 'listo' ? (e.duplicada ? 'Esa sesión ya estaba en Strava.' : 'Sesión subida a Strava.') : e.estado === 'procesando' ? 'Strava la está procesando; se confirma sola.' : (e.error || '');
   if (['historial', 'ajustes'].includes(U.pant)) render(false);
 }
+// Prefiere .fit (series y kilos legibles para Strava); si algo fallara al armarlo, cae al .tcx de antes.
+function stArchivo(s) { try { return { fit: b64De(fitDe(s)) }; } catch (e) { return { tcx: tcxDe(s) }; } }
 async function stSubir(id, auto) {
   const s = D.sesiones.find(x => x.id === id); if (!s || stVuelo.has(id)) return;
   if (s.strava && s.strava.estado === 'listo') return;
@@ -1375,7 +1443,7 @@ async function stSubir(id, auto) {
   if (!auto && s.simulado && !confirm('Esta sesión es SIMULADA (catálogo de ejemplo). ¿Subirla igual a Strava?')) return;
   stVuelo.add(id); s.strava = { estado: 'enviando' }; guardar(); if (U.pant === 'historial') render(false);
   try {
-    const r = await stFetch('/subir', { method: 'POST', body: JSON.stringify({ tcx: tcxDe(s), nombre: 'Fuerza · ' + (s.nombrePlantilla || 'Sesión'), descripcion: stDescripcion(s), externalId: 'fuerza-' + s.id, tipo: stTipo(s) }) });
+    const r = await stFetch('/subir', { method: 'POST', body: JSON.stringify({ ...stArchivo(s), nombre: 'Fuerza · ' + (s.nombrePlantilla || 'Sesión'), descripcion: stDescripcion(s), externalId: 'fuerza-' + s.id, tipo: stTipo(s) }) });
     s.strava = stResultado(r);
     if (s.strava.estado === 'procesando') await stSondear(s);
   } finally { stVuelo.delete(id); guardar(); }
