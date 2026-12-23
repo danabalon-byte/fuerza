@@ -122,6 +122,13 @@ button.strava,.btn.strava{background:linear-gradient(180deg,var(--st-hi) 0%,var(
 button.strava:active:not(:disabled),.btn.strava:active{transform:translateY(2px);border-bottom-width:1px;background:linear-gradient(180deg,var(--st-lo) 0%,var(--st) 100%);box-shadow:inset 0 4px 9px rgba(90,20,0,.5),inset 0 -1px 0 rgba(255,255,255,.2)}
 button.strava:disabled{background:var(--surface2);color:var(--muted);border:1.5px solid var(--line);text-shadow:none;box-shadow:none}
 .strava svg.i{width:22px;height:22px}
+/* Subir: se mantiene presionado; el naranja avanza hacia la derecha (--p) */
+button.st-hold{width:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button.strava.st-hold.cargando,button.strava.st-hold.cargando:active{background:linear-gradient(90deg,var(--st) var(--p,0%),var(--st-edge) var(--p,0%));transform:none}
+.st-ayuda{text-align:center;font-size:14px;color:var(--muted);margin:6px 0}
+.st-subida{margin:8px 0;font-weight:700}
+.st-barra{height:14px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.st-barra i{display:block;height:100%;background:var(--st)}
 .row>button.strava{flex:1 1 220px}
 /* Etiqueta "En Strava": mismo naranja, en tono suave */
 .badge.st{background:var(--st-soft);border:1.5px solid var(--st);color:var(--st-text);font-weight:700;font-size:13px;padding:4px 12px;box-shadow:inset 0 1px 3px var(--presssh);margin:0}
@@ -804,7 +811,7 @@ const tonoActual = () => ({ oscuro: 'noche', claro: 'dia' }[D.tema] || (TONOS.so
 /* ---------- Ícono de la app: mano o pie ----------
    APP_BUILD sube con cada actualización, junto con el nombre de la caché en sw.js (ejercicios-proto-vNN).
    Modo «auto»: al detectar una versión nueva alterna mano ↔ pie. Se guarda aparte de los entrenamientos (no entra en el respaldo). */
-const APP_BUILD = 25;
+const APP_BUILD = 26;
 const IK = 'fuerza-icono-v1';
 let IC = { modo: 'auto', build: 0, fig: 'mano' }, icOsc = false;
 try { const g = JSON.parse(localStorage.getItem(IK) || 'null'); if (g && typeof g === 'object') IC = Object.assign(IC, g); } catch (e) { /* nada */ }
@@ -1480,7 +1487,7 @@ function stArchivo(s) { try { return { fit: b64De(fitDe(s)) }; } catch (e) { ret
 async function stSubir(id, auto) {
   const s = D.sesiones.find(x => x.id === id); if (!s || stVuelo.has(id)) return;
   if (s.strava && s.strava.estado === 'listo') return;
-  if (!stListo()) { if (!auto) { U.msg = 'Entra con Strava en la pestaña Datos para poder subir.'; render(false); } return; }
+  if (!stListo()) { if (!auto) { U.stFalta = id; render(false); } return; }
   if (!auto && s.simulado && !confirm('Esta sesión es SIMULADA (catálogo de ejemplo). ¿Subirla igual a Strava?')) return;
   stVuelo.add(id); s.strava = { estado: 'enviando' }; guardar(); if (U.pant === 'historial') render(false);
   try {
@@ -1538,8 +1545,36 @@ function stEvento(v) {
   stLeerCampos();
   if (v === 'probar') stProbar(); else if (v === 'entrar') stEntrar(); else if (v === 'salir') stSalir(); else if (v === 'desconectar') stDesconectar();
   else if (v === 'auto') { ST.auto = !ST.auto; stGuardar(); render(false); }
+  else if (v === 'irentrar') { ir('ajustes'); stEntrar(); }
   else if (v.startsWith('subir:')) stSubir(v.slice(6));
 }
+// Mantener presionado 3 s para subir. Soltar antes, o desplazar la pantalla, cancela.
+const ST_MANTENER = 3000;
+let stPres = null;
+function stSoltar(completo) {
+  const h = stPres; if (!h) return; stPres = null; cancelAnimationFrame(h.raf);
+  h.b.classList.remove('cargando'); h.b.style.removeProperty('--p'); h.txt.textContent = 'Subir a Strava';
+  if (completo) { if (navigator.vibrate) navigator.vibrate(60); stSubir(h.id); }
+}
+function stPaso() {
+  const h = stPres; if (!h) return;
+  if (!h.b.isConnected) { stPres = null; return; }
+  const f = Math.min(1, (performance.now() - h.t0) / ST_MANTENER);
+  h.b.style.setProperty('--p', (f * 100).toFixed(1) + '%');
+  h.txt.textContent = 'Mantén presionado… ' + Math.max(1, Math.ceil((1 - f) * ST_MANTENER / 1000));
+  if (f >= 1) stSoltar(true); else h.raf = requestAnimationFrame(stPaso);
+}
+const stBotonSubir = el => el && el.closest && el.closest('button[data-act="strava"][data-v^="subir:"]');
+document.addEventListener('pointerdown', ev => {
+  const b = stBotonSubir(ev.target); if (!b || ev.button !== 0 || !stListo()) return;
+  stSoltar(false);
+  stPres = { b, txt: b.querySelector('span'), id: b.dataset.v.slice(6), t0: performance.now(), x: ev.clientX, y: ev.clientY };
+  b.classList.add('cargando'); stPaso();
+});
+document.addEventListener('pointermove', ev => { if (stPres && Math.hypot(ev.clientX - stPres.x, ev.clientY - stPres.y) > 16) stSoltar(false); });
+['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => stSoltar(false)));
+document.addEventListener('visibilitychange', () => stSoltar(false));
+document.addEventListener('contextmenu', ev => { if (stBotonSubir(ev.target)) ev.preventDefault(); });
 // Vuelta desde Strava: el servicio redirige a la app con #strava=ok o #strava=error&m=…
 function stHash() {
   const m = /^#strava=(ok|error)(?:&m=(.*))?$/.exec(location.hash); if (!m) return false;
@@ -1550,9 +1585,14 @@ function stHash() {
 }
 const stBoton = s => {
   const e = s.strava || {};
-  if (e.estado === 'listo') return '<div class="estado"><span class="badge st">' + ic('ok') + ' En Strava</span></div><a class="btn strava" href="https://www.strava.com/activities/' + esc(e.activityId) + '" target="_blank" rel="noopener">Ver en Strava ' + ic('ext') + '<span class="vh"> (abre Strava en otra pestaña)</span></a>';
-  if (e.estado === 'enviando' || e.estado === 'procesando') return '<div class="estado"><span class="badge st" role="status">Subiendo a Strava…</span></div>';
-  return '<button class="strava"' + fk('strava', 'subir:' + s.id) + '>' + ic('subir') + ' Subir a Strava</button>' + (e.error ? '<div class="sec" role="status">' + esc(e.error) + '</div>' : '');
+  if (e.estado === 'listo') return '<div class="estado"><span class="badge st" role="status">' + ic('ok') + ' Actividad cargada</span></div><a class="btn strava" href="https://www.strava.com/activities/' + esc(e.activityId) + '" target="_blank" rel="noopener">Ver en Strava ' + ic('ext') + '<span class="vh"> (abre Strava en otra pestaña)</span></a>';
+  if (e.estado === 'enviando' || e.estado === 'procesando') { const proc = e.estado === 'procesando';
+    return '<div class="st-subida" role="status">' + (proc ? 'Strava está procesando la actividad…' : 'Subiendo a Strava…') + '<div class="st-barra" aria-hidden="true"><i style="width:' + (proc ? 80 : 45) + '%"></i></div></div>'; }
+  const falta = U.stFalta === s.id && !stListo();
+  return '<button class="strava st-hold"' + fk('strava', 'subir:' + s.id) + '>' + ic('subir') + ' <span>Subir a Strava</span></button>' +
+    (falta ? '<p class="aviso err" role="alert">No se subió: falta entrar con Strava en este teléfono.</p><button class="strava st-hold"' + fk('strava', 'irentrar') + '>Entrar con Strava</button>'
+      : '<div class="st-ayuda" aria-live="polite">' + (stListo() ? 'Mantén presionado 3 segundos para subir' : '') + '</div>') +
+    (e.error ? '<div class="sec" role="status">' + esc(e.error) + '</div>' : '');
 };
 function vStravaCard() {
   const dentro = stListo() && ST.conectado !== false;
@@ -1776,7 +1816,7 @@ document.addEventListener('click', ev => {
     case 'dia': ir('dia', v); break;
     case 'j': jEvento(v); break;
     case 'tcx': exportarTcx(v); break;
-    case 'strava': stEvento(v); break;
+    case 'strava': if (v.startsWith('subir:') && stListo() && ev.detail !== 0) break; stEvento(v); break;
     case 'iniciar': { const p = C.plantillas_rutina.find(x => x.id === U.plantilla); if (p) iniciarSesion(p.items, p); break; }
     case 'solo': iniciarSesion([{ id: v }], null); break;
     case 'detalle': ir('detalle', v); break;
