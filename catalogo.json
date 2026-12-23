@@ -1173,7 +1173,7 @@
   },
   {
    "id": "thoracic-rotation",
-   "nombre": "Rotación torácica (libro abierto)",
+   "nombre": "Rotación torácica en cuatro apoyos",
    "categoria": "movilidad",
    "region": "columna torácica, pecho",
    "tipo": "dinamico",
@@ -1188,9 +1188,9 @@
    },
    "indicaciones": [
     "En cuatro apoyos: manos bajo los hombros, rodillas bajo las caderas. Las caderas no se mueven.",
-    "Una mano detrás de la cabeza; la otra firme en el suelo.",
-    "Gira el pecho hacia el techo siguiendo el codo con la mirada, hasta ≈40° (rango normal de la columna torácica).",
-    "Mantén 2-3 s y vuelve; 5-8 repeticiones por lado."
+    "Separa una mano del suelo y abre ese brazo hacia el techo, girando el pecho.",
+    "Sigue la mano con la mirada, hasta donde llegues sin dolor.",
+    "Mantén 2-3 s y vuelve; 6 repeticiones por lado."
    ],
    "errores_comunes": [
     "Girar la pelvis o mover las caderas (rota la lumbar en vez de la torácica).",
@@ -1201,7 +1201,7 @@
    "regresion": "Mano en el pecho en vez de brazo extendido; o versión sentado con brazos cruzados.",
    "progresion": "Pausa 3 s al final del giro.",
    "precaucion_hombro": true,
-   "nota_hombro": "El brazo que se abre queda en abducción horizontal; mantener el codo algo flectado y el brazo bajo (no por encima del hombro). Llevar al suelo solo si es indoloro.",
+   "nota_hombro": "Si abrir el brazo molesta, deja el codo flectado o la mano en el pecho.",
    "contraindicaciones": "Dolor de hombro al abrir: usar mano en el pecho.",
    "momento": [
     "antes",
@@ -1710,7 +1710,7 @@
     "series": 2,
     "reps": null,
     "segundos": 30,
-    "por_lado": true,
+    "por_lado": false,
     "descanso_s": 10
    },
    "indicaciones": [
@@ -1829,7 +1829,7 @@
   },
   {
    "id": "adductor-stretch",
-   "nombre": "Elongación de aductores (rana parcial o mariposa)",
+   "nombre": "Elongación de aductores de pie (zancada lateral)",
    "categoria": "elongacion",
    "region": "aductores (ingle)",
    "tipo": "estatico",
@@ -1839,30 +1839,30 @@
     "series": 2,
     "reps": null,
     "segundos": 30,
-    "por_lado": false,
+    "por_lado": true,
     "descanso_s": 10
    },
    "indicaciones": [
-    "Sentado con las plantas juntas y las rodillas hacia afuera (mariposa).",
-    "Espalda larga; inclina el tronco adelante desde la cadera.",
-    "Deja caer las rodillas sin presionarlas con fuerza.",
-    "Intensidad 3-4/10."
+    "De pie, piernas bien separadas y puntas al frente.",
+    "Flecta una rodilla y lleva la cadera hacia ese lado; la otra pierna queda extendida.",
+    "Espalda larga, manos apoyadas en el muslo o la bicicleta.",
+    "Intensidad 3-4/10 en la cara interna del muslo."
    ],
    "errores_comunes": [
-    "Redondear la espalda.",
-    "Empujar las rodillas con los codos de forma brusca.",
-    "Rebotar."
+    "Que la rodilla flectada se hunda hacia adentro.",
+    "Rebotar.",
+    "Curvar la espalda."
    ],
    "respiracion": "Respiración lenta.",
-   "regresion": "Pies más alejados del cuerpo o sentado contra una pared.",
-   "progresion": "Versión en cuatro apoyos con rodillas separadas (rana) llevando la cadera atrás.",
+   "regresion": "Separar menos las piernas.",
+   "progresion": "Bajar un poco más, sin dolor en la ingle.",
    "precaucion_hombro": false,
    "nota_hombro": "Sin carga relevante sobre el hombro.",
    "contraindicaciones": "Dolor inguinal agudo o hernia: consultar.",
    "momento": [
     "despues"
    ],
-   "alternativa_en_casa": "No requiere equipo.",
+   "alternativa_en_casa": "Sentado en mariposa, con las plantas de los pies juntas.",
    "media": {
     "video_url": null,
     "imagen_url": null,
@@ -2333,19 +2333,12 @@
    ]
   },
   "post-salida-12min": {
-   "nombre": "Post-salida (12 min)",
-   "objetivo": "Elongación estática tras rodar: 2 × 30 s por lado, intensidad 3-4/10.",
-   "duracion_min": 12,
+   "nombre": "Post-salida (18 min)",
+   "objetivo": "Movilidad y elongación suave tras rodar: intensidad 3-4/10. De pie, luego arrodillado y al final en el suelo.",
+   "duracion_min": 18,
    "ejercicios": [
     {
-     "id": "hip-flexor-stretch",
-     "series": 2,
-     "reps": null,
-     "segundos": 30,
-     "por_lado": true
-    },
-    {
-     "id": "hamstring-towel",
+     "id": "calf-stretch",
      "series": 2,
      "reps": null,
      "segundos": 30,
@@ -2359,7 +2352,7 @@
      "por_lado": true
     },
     {
-     "id": "calf-stretch",
+     "id": "adductor-stretch",
      "series": 2,
      "reps": null,
      "segundos": 30,
@@ -2370,13 +2363,49 @@
      "series": 2,
      "reps": null,
      "segundos": 30,
-     "por_lado": true
+     "por_lado": false
     },
     {
      "id": "neck-lateral-tilt",
      "series": 1,
      "reps": null,
      "segundos": 20,
+     "por_lado": true
+    },
+    {
+     "id": "hip-flexor-stretch",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true,
+     "nota": "Para sumar cuádriceps: toma el pie de atrás con la mano."
+    },
+    {
+     "id": "cat-camel",
+     "series": 1,
+     "reps": 8,
+     "segundos": null,
+     "por_lado": false
+    },
+    {
+     "id": "thoracic-rotation",
+     "series": 1,
+     "reps": 6,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "90-90-hip",
+     "series": 1,
+     "reps": 6,
+     "segundos": null,
+     "por_lado": true
+    },
+    {
+     "id": "hamstring-towel",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
      "por_lado": true
     }
    ]
