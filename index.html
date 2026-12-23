@@ -127,6 +127,7 @@ button.strava:disabled{background:var(--surface2);color:var(--muted);border:1.5p
 .badge.st{background:var(--st-soft);border:1.5px solid var(--st);color:var(--st-text);font-weight:700;font-size:13px;padding:4px 12px;box-shadow:inset 0 1px 3px var(--presssh);margin:0}
 .badge.st svg.i{width:16px;height:16px}
 /* Fila de acciones de una sesión del historial: estado + acción principal arriba, acción secundaria abajo; todo a ancho completo, sin cortes raros */
+.card details>summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--muted)}
 .acciones{display:grid;gap:10px;margin-top:12px}
 .acciones .estado{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .acciones button,.acciones .btn{width:100%}
@@ -803,7 +804,7 @@ const tonoActual = () => ({ oscuro: 'noche', claro: 'dia' }[D.tema] || (TONOS.so
 /* ---------- Ícono de la app: mano o pie ----------
    APP_BUILD sube con cada actualización, junto con el nombre de la caché en sw.js (ejercicios-proto-vNN).
    Modo «auto»: al detectar una versión nueva alterna mano ↔ pie. Se guarda aparte de los entrenamientos (no entra en el respaldo). */
-const APP_BUILD = 24;
+const APP_BUILD = 25;
 const IK = 'fuerza-icono-v1';
 let IC = { modo: 'auto', build: 0, fig: 'mano' }, icOsc = false;
 try { const g = JSON.parse(localStorage.getItem(IK) || 'null'); if (g && typeof g === 'object') IC = Object.assign(IC, g); } catch (e) { /* nada */ }
@@ -1419,21 +1420,23 @@ function exportarTcx(id) {
 /* ---------- Strava: subida directa mediante tu propio servicio en Cloudflare (guía: strava/PASO-A-PASO.md) ---------- */
 // La clave de la app se guarda solo en este teléfono, aparte de los datos de entrenamiento: no sale en el respaldo.
 const SK = 'fuerza-strava-v1', stVuelo = new Set();
-const ST = (() => { const b = { url: '', clave: '', auto: true, conectado: null, atleta: '' }; try { return Object.assign(b, JSON.parse(localStorage.getItem(SK) || '{}')); } catch (e) { return b; } })();
+const ST_URL = 'https://fuerza-strava.anabalondiego.workers.dev';
+const ST = (() => { const b = { url: ST_URL, clave: '', auto: true, conectado: null, atleta: '', v: 2 }; let g = {}; try { g = JSON.parse(localStorage.getItem(SK) || '{}'); } catch (e) { /* vacío */ }
+  if (g.v !== 2) { delete g.clave; delete g.conectado; delete g.atleta; } // versión anterior: «clave» era la APP_KEY; ahora es la sesión de Strava
+  const o = Object.assign(b, g); o.v = 2; if (!o.url) o.url = ST_URL; return o; })();
 ST.msg = '';
-const stGuardar = () => { try { localStorage.setItem(SK, JSON.stringify({ url: ST.url, clave: ST.clave, auto: ST.auto, conectado: ST.conectado, atleta: ST.atleta })); } catch (e) { /* sin almacenamiento */ } };
-const stListo = () => /^https:\/\/[^\s/]+\.[^\s/]+/.test(ST.url) && ST.clave.length >= 16;
+const stGuardar = () => { try { localStorage.setItem(SK, JSON.stringify({ v: 2, url: ST.url, clave: ST.clave, auto: ST.auto, conectado: ST.conectado, atleta: ST.atleta })); } catch (e) { /* sin almacenamiento */ } };
+const stListo = () => /^https:\/\/[^\s/]+\.[^\s/]+/.test(ST.url) && /^[0-9a-f]{64}$/.test(ST.clave);
 const stDormir = ms => new Promise(r => setTimeout(r, ms));
 function stLeerCampos() {
-  const u = document.getElementById('st-url'), k = document.getElementById('st-clave');
-  if (u) ST.url = u.value.trim().replace(/\/+$/, '');
-  if (k) ST.clave = k.value.trim();
+  const u = document.getElementById('st-url');
+  if (u) ST.url = u.value.trim().replace(/\/+$/, '') || ST_URL;
   stGuardar();
 }
 async function stFetch(ruta, opc) {
   const ac = new AbortController(), to = setTimeout(() => ac.abort(), 25000);
   try {
-    const r = await fetch(ST.url + ruta, Object.assign({ signal: ac.signal }, opc, { headers: Object.assign({ 'x-app-key': ST.clave }, opc && opc.body ? { 'content-type': 'application/json' } : {}) }));
+    const r = await fetch(ST.url + ruta, Object.assign({ signal: ac.signal }, opc, { headers: Object.assign({ 'x-sesion': ST.clave }, opc && opc.body ? { 'content-type': 'application/json' } : {}) }));
     return { s: r.status, j: await r.json().catch(() => ({})) };
   } catch (e) { return { s: 0, j: { error: 'sin_red' } }; } finally { clearTimeout(to); }
 }
@@ -1452,8 +1455,8 @@ function stDescripcion(s) {
 // Traduce la respuesta del servicio a un estado guardable en la sesión.
 function stResultado(r) {
   if (r.s === 0) return { estado: 'pendiente', error: 'Sin conexión: se reintenta sola.' };
-  if (r.s === 401) return { estado: 'error', error: 'La clave de la app no coincide con la del servicio.' };
-  if (r.s === 409) { ST.conectado = false; stGuardar(); return { estado: 'error', error: r.j.error === 'no_conectado' ? 'Strava no está conectado: usa «Conectar con Strava» en Datos.' : (r.j.detalle || 'Vuelve a conectar Strava en Datos.') }; }
+  if (r.s === 401) { ST.conectado = false; ST.clave = ''; stGuardar(); return { estado: 'error', error: 'Tu sesión de Strava caducó o no es válida: pulsa «Entrar con Strava» en Datos.' }; }
+  if (r.s === 409) { ST.conectado = false; stGuardar(); return { estado: 'error', error: r.j.error === 'no_conectado' ? 'Strava no está conectado: usa «Entrar con Strava» en Datos.' : (r.j.detalle || 'Vuelve a entrar con Strava en Datos.') }; }
   if (r.s === 429) return { estado: 'pendiente', error: 'Strava pide esperar; se reintenta sola.' };
   if (r.s >= 400) return { estado: 'error', error: r.j.detalle || 'El servicio no pudo subir la sesión.' };
   if (r.j.estado === 'listo' && /^\d+$/.test(String(r.j.activityId))) return { estado: 'listo', activityId: String(r.j.activityId), duplicada: !!r.j.duplicada, ts: Date.now() };
@@ -1477,7 +1480,7 @@ function stArchivo(s) { try { return { fit: b64De(fitDe(s)) }; } catch (e) { ret
 async function stSubir(id, auto) {
   const s = D.sesiones.find(x => x.id === id); if (!s || stVuelo.has(id)) return;
   if (s.strava && s.strava.estado === 'listo') return;
-  if (!stListo()) { if (!auto) { U.msg = 'Configura Strava en la pestaña Datos (dirección del servicio y clave).'; render(false); } return; }
+  if (!stListo()) { if (!auto) { U.msg = 'Entra con Strava en la pestaña Datos para poder subir.'; render(false); } return; }
   if (!auto && s.simulado && !confirm('Esta sesión es SIMULADA (catálogo de ejemplo). ¿Subirla igual a Strava?')) return;
   stVuelo.add(id); s.strava = { estado: 'enviando' }; guardar(); if (U.pant === 'historial') render(false);
   try {
@@ -1497,30 +1500,43 @@ function stReintentar() {
   });
 }
 async function stProbar() {
-  if (!stListo()) { ST.msg = 'Escribe la dirección del servicio (https://…) y la clave (mínimo 16 caracteres).'; render(false); return; }
+  if (!stListo()) { ST.msg = 'Primero entra con Strava.'; render(false); return; }
   ST.msg = 'Probando…'; render(false);
   const r = await stFetch('/estado', { method: 'GET' });
-  if (r.s === 200 && r.j.ok) { ST.conectado = !!r.j.conectado; ST.atleta = r.j.atleta || ''; ST.msg = r.j.conectado ? 'Servicio listo y Strava conectado' + (ST.atleta ? ' como ' + ST.atleta : '') + '.' : 'Servicio listo. Falta conectar tu cuenta de Strava.'; }
-  else if (r.s === 401) { ST.msg = 'La clave no coincide con la del servicio (APP_KEY).'; }
-  else if (r.s === 0) { ST.msg = 'No se pudo llegar al servicio. Revisa la dirección y la conexión a internet.'; }
+  if (r.s === 200 && r.j.ok) { ST.conectado = !!r.j.conectado; ST.atleta = r.j.atleta || ''; ST.msg = r.j.conectado ? 'Todo en orden: conectado a Strava' + (ST.atleta ? ' como ' + ST.atleta : '') + '.' : 'Entraste, pero falta autorizar tu Strava: pulsa «Entrar con Strava».'; }
+  else if (r.s === 401) { ST.conectado = false; ST.clave = ''; ST.msg = 'Tu sesión caducó o no es válida. Pulsa «Entrar con Strava».'; }
+  else if (r.s === 0) { ST.msg = 'No se pudo llegar al servicio. Revisa la conexión a internet.'; }
   else ST.msg = 'El servicio respondió con un error (' + r.s + ').';
   stGuardar(); render(false);
 }
-async function stConectar() {
-  if (!stListo()) { ST.msg = 'Primero escribe la dirección del servicio y la clave.'; render(false); return; }
-  const r = await stFetch('/auth/inicio', { method: 'POST', body: '{}' });
+// Entrar con tu propia cuenta de Strava: Strava pide tu correo y clave en su página (la app nunca los ve) y vuelve con un código de un solo uso.
+async function stEntrar() {
+  ST.msg = 'Abriendo Strava…'; render(false);
+  const r = await stFetch('/entrar/inicio', { method: 'POST', body: '{}' });
   if (r.s === 200 && /^https:\/\/www\.strava\.com\/oauth\/authorize\?/.test(r.j.url || '')) { stGuardar(); location.href = r.j.url; return; }
-  ST.msg = r.s === 401 ? 'La clave no coincide con la del servicio (APP_KEY).' : r.s === 0 ? 'No se pudo llegar al servicio.' : (r.j.error || 'No se pudo iniciar la conexión.'); render(false);
+  ST.msg = r.s === 0 ? 'No se pudo llegar al servicio. Revisa la conexión a internet.' : (r.j.error || 'No se pudo iniciar la entrada.'); render(false);
+}
+// Al volver de Strava la dirección trae #entrada=<código>: se canjea por la sesión de este teléfono.
+async function stCanje(codigo) {
+  ST.msg = 'Terminando de entrar…'; U.pant = 'ajustes'; render(false);
+  const r = await stFetch('/entrar/canje', { method: 'POST', body: JSON.stringify({ codigo }) });
+  if (r.s === 200 && /^[0-9a-f]{64}$/.test(r.j.sesion || '')) { ST.clave = r.j.sesion; ST.conectado = true; ST.atleta = r.j.atleta || ''; ST.msg = 'Listo: entraste con Strava' + (ST.atleta ? ' como ' + ST.atleta : '') + '. Ya puedes subir tus sesiones.'; stGuardar(); render(false); stReintentar(); return; }
+  ST.msg = r.s === 0 ? 'No se pudo llegar al servicio para terminar de entrar. Intenta de nuevo.' : 'El código de entrada caducó o ya se usó. Pulsa «Entrar con Strava» otra vez.'; stGuardar(); render(false);
+}
+async function stSalir() {
+  if (!confirm('¿Salir de Strava en este teléfono? Tus actividades en Strava no se tocan; para volver, pulsas «Entrar con Strava».')) return;
+  await stFetch('/salir', { method: 'POST', body: '{}' });
+  ST.clave = ''; ST.conectado = false; ST.atleta = ''; ST.msg = 'Saliste de Strava en este teléfono.'; stGuardar(); render(false);
 }
 async function stDesconectar() {
-  if (!confirm('¿Desconectar Strava? Las actividades ya subidas se quedan en Strava.')) return;
+  if (!confirm('¿Desconectar Strava del todo? Se revoca el permiso de la app en tu Strava. Las actividades ya subidas se quedan.')) return;
   const r = await stFetch('/desconectar', { method: 'POST', body: '{}' });
-  if (r.s === 200) { ST.conectado = false; ST.atleta = ''; ST.msg = 'Strava desconectado.'; } else ST.msg = 'No se pudo desconectar (' + r.s + ').';
+  if (r.s === 200) { ST.clave = ''; ST.conectado = false; ST.atleta = ''; ST.msg = 'Strava desconectado.'; } else ST.msg = 'No se pudo desconectar (' + r.s + ').';
   stGuardar(); render(false);
 }
 function stEvento(v) {
   stLeerCampos();
-  if (v === 'probar') stProbar(); else if (v === 'conectar') stConectar(); else if (v === 'desconectar') stDesconectar();
+  if (v === 'probar') stProbar(); else if (v === 'entrar') stEntrar(); else if (v === 'salir') stSalir(); else if (v === 'desconectar') stDesconectar();
   else if (v === 'auto') { ST.auto = !ST.auto; stGuardar(); render(false); }
   else if (v.startsWith('subir:')) stSubir(v.slice(6));
 }
@@ -1529,8 +1545,8 @@ function stHash() {
   const m = /^#strava=(ok|error)(?:&m=(.*))?$/.exec(location.hash); if (!m) return false;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* nada */ }
   let txt = 'error'; try { txt = decodeURIComponent(m[2] || 'error'); } catch (e) { /* queda genérico */ }
-  ST.conectado = m[1] === 'ok'; ST.msg = ST.conectado ? 'Strava conectado. Ya puedes subir tus sesiones.' : 'No se pudo conectar: ' + txt;
-  stGuardar(); U.pant = 'ajustes'; return ST.conectado;
+  if (m[1] === 'ok') ST.conectado = true; ST.msg = m[1] === 'ok' ? 'Strava conectado. Ya puedes subir tus sesiones.' : 'No se pudo entrar: ' + txt;
+  stGuardar(); U.pant = 'ajustes'; return m[1] === 'ok';
 }
 const stBoton = s => {
   const e = s.strava || {};
@@ -1539,15 +1555,20 @@ const stBoton = s => {
   return '<button class="strava"' + fk('strava', 'subir:' + s.id) + '>' + ic('subir') + ' Subir a Strava</button>' + (e.error ? '<div class="sec" role="status">' + esc(e.error) + '</div>' : '');
 };
 function vStravaCard() {
-  const est = ST.conectado === true ? 'conectado' + (ST.atleta ? ' como ' + esc(ST.atleta) : '') : ST.conectado === false ? 'sin conectar' : 'sin comprobar';
-  return '<div class="card"><h3 style="margin-top:0">Strava</h3><p class="sec">Sube cada sesión (fuerza y movilidad) directo a Strava. Necesita tu servicio propio en Cloudflare; el paso a paso está en el archivo PASO-A-PASO-strava.md.</p>' +
-    (ST.msg ? '<p class="aviso inf" role="status">' + esc(ST.msg) + '</p>' : '') +
-    '<label for="st-url">Dirección del servicio</label><input id="st-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://fuerza-strava.TU-USUARIO.workers.dev" value="' + esc(ST.url) + '" data-st="1">' +
-    '<label for="st-clave">Clave de la app</label><input id="st-clave" type="password" autocomplete="off" value="' + esc(ST.clave) + '" data-st="1"><p class="sec">La misma que pusiste como APP_KEY en Cloudflare. Queda solo en este teléfono.</p>' +
-    '<div class="row"><button' + fk('strava', 'probar') + '>Probar conexión</button><button class="strava"' + fk('strava', 'conectar') + '>' + (ST.conectado ? 'Reconectar con Strava' : 'Conectar con Strava') + '</button></div>' +
-    '<p class="sec">Estado: <b>' + est + '</b></p>' +
-    '<button' + fk('strava', 'auto') + ' aria-pressed="' + ST.auto + '">' + (ST.auto ? 'Subir sola al guardar la sesión: activada' : 'Subir sola al guardar la sesión: desactivada') + '</button>' +
-    (ST.conectado ? ' <button' + fk('strava', 'desconectar') + '>Desconectar Strava</button>' : '') + '</div>';
+  const dentro = stListo() && ST.conectado !== false;
+  const est = dentro ? 'conectado' + (ST.atleta ? ' como <b>' + esc(ST.atleta) + '</b>' : '') : 'sin entrar';
+  let h = '<div class="card"><h3 style="margin-top:0">Strava</h3>' + (ST.msg ? '<p class="aviso inf" role="status">' + esc(ST.msg) + '</p>' : '');
+  if (!dentro) {
+    h += '<p class="sec">Entra con tu cuenta de Strava y cada sesión (fuerza y movilidad) se sube sola. Strava te pide tu correo y clave en su propia página: esta app nunca los ve. Cada atleta entra con la suya.</p>' +
+      '<div class="acciones"><button class="strava"' + fk('strava', 'entrar') + '>' + ic('subir') + ' Entrar con Strava</button></div>';
+  } else {
+    h += '<p class="sec">Estado: ' + est + '. Cada sesión que guardes se sube a tu Strava.</p>' +
+      '<button' + fk('strava', 'auto') + ' aria-pressed="' + ST.auto + '">' + (ST.auto ? 'Subir sola al guardar la sesión: activada' : 'Subir sola al guardar la sesión: desactivada') + '</button>' +
+      '<div class="row" style="margin-top:12px"><button' + fk('strava', 'probar') + '>Probar conexión</button><button' + fk('strava', 'salir') + '>Salir en este teléfono</button></div>' +
+      '<div class="row" style="margin-top:8px"><button' + fk('strava', 'desconectar') + '>Desconectar Strava del todo</button></div>';
+  }
+  h += '<details style="margin-top:14px"><summary>Avanzado</summary><label for="st-url">Dirección del servicio</label><input id="st-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(ST.url) + '" data-st="1"><p class="sec">Ya viene puesta. Cámbiala solo si usas otro servicio propio.</p></details></div>';
+  return h;
 }
 
 /* ---------- Rutina desplegada y reproductor ---------- */
@@ -1822,10 +1843,13 @@ setInterval(() => {
 /* ---------- Arranque ---------- */
 aplicarTema();
 cargarEmbebido();
+const stCodigo = (/^#entrada=([0-9a-f]{48})$/.exec(location.hash) || [])[1] || '';
+if (stCodigo) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* nada */ } }
 const stVuelta = stHash();
 render(true);
 avisoVersion();
-if (stVuelta) stProbar();
+if (stCodigo) stCanje(stCodigo);
+else if (stVuelta) stProbar();
 setTimeout(stReintentar, 2500); window.addEventListener('online', stReintentar);
 if (D.pantalla !== false) pedirWake();
 intentarExterno().then(ok => { if (ok) { U.plantilla = null; if (!ses && !mov) render(false); } });
