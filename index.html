@@ -780,7 +780,7 @@ const tonoActual = () => ({ oscuro: 'noche', claro: 'dia' }[D.tema] || (TONOS.so
 /* ---------- Ícono de la app: mano o pie ----------
    APP_BUILD sube con cada actualización, junto con el nombre de la caché en sw.js (ejercicios-proto-vNN).
    Modo «auto»: al detectar una versión nueva alterna mano ↔ pie. Se guarda aparte de los entrenamientos (no entra en el respaldo). */
-const APP_BUILD = 22;
+const APP_BUILD = 23;
 const IK = 'fuerza-icono-v1';
 let IC = { modo: 'auto', build: 0, fig: 'mano' }, icOsc = false;
 try { const g = JSON.parse(localStorage.getItem(IK) || 'null'); if (g && typeof g === 'object') IC = Object.assign(IC, g); } catch (e) { /* nada */ }
@@ -804,7 +804,22 @@ function vIconoCard() {
   const OPC = [['auto', 'Alternar', 'Cambia entre mano y pie en cada versión nueva', ['mano', 'pie']], ['mano', 'Mano', 'Brazo con el puño en alto', ['mano']], ['pie', 'Pie', 'Pierna empujando', ['pie']]];
   return '<div class="card"><h3 style="margin-top:0">Ícono de la app</h3><div class="tones" role="group" aria-label="Ícono de la app">' +
     OPC.map(o => '<button type="button" class="tone"' + fk('icono', o[0]) + ' aria-pressed="' + (IC.modo === o[0]) + '"><span class="ic">' + o[3].map(th).join('') + '</span><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>').join('') +
-    '</div><p class="sec">Ahora se muestra: ' + (icFigura() === 'pie' ? 'pie' : 'mano') + '. El ícono de la pestaña cambia al instante. El de la pantalla de inicio lo actualiza Android cuando revisa la app, y puede tardar (por verificar en tu teléfono).</p></div>';
+    '</div><p class="sec">Versión V.' + APP_BUILD + ' · ahora se muestra: ' + (icFigura() === 'pie' ? 'pie' : 'mano') + '. El ícono de la pestaña cambia al instante. El de la pantalla de inicio lo actualiza Android cuando revisa la app, y puede tardar (por verificar en tu teléfono).</p></div>';
+}
+/* Aviso de actualización: la primera vez que se abre una versión nueva se muestra «Se actualizó a V.N» hasta que se pulsa «Entendido».
+   La versión vista se guarda aparte de los entrenamientos (no entra en el respaldo). La primera instalación no muestra aviso. */
+const VK = 'fuerza-version-vista';
+function avisoVersion() {
+  let vista = null; try { vista = localStorage.getItem(VK); } catch (e) { /* nada */ }
+  const guardar = () => { try { localStorage.setItem(VK, String(APP_BUILD)); } catch (e) { /* nada */ } };
+  if (vista === null) { guardar(); return; }
+  if (vista === String(APP_BUILD)) return;
+  const m = document.getElementById('main'); if (!m || document.getElementById('aviso-version-nueva')) return;
+  const d = document.createElement('div'); d.id = 'aviso-version-nueva'; d.className = 'aviso inf'; d.setAttribute('role', 'status');
+  const tb = document.querySelector('.topbar'); d.style.cssText = 'position:fixed;left:12px;right:12px;top:' + ((tb ? tb.getBoundingClientRect().height : 56) + 8) + 'px;z-index:7;margin:0;display:flex;align-items:center;gap:12px;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+  d.innerHTML = '<span><b>' + ic('info') + ' App actualizada.</b> Ahora estás en la versión <b>V.' + APP_BUILD + '</b> (antes V.' + esc(vista) + ').</span><button type="button" class="btn" style="min-height:44px;min-width:44px;flex:none">Entendido</button>';
+  d.querySelector('button').addEventListener('click', () => { guardar(); d.remove(); });
+  m.parentNode.insertBefore(d, m);
 }
 function aplicarTema() { const t = tonoActual(), r = document.documentElement; if (t === 'auto') r.removeAttribute('data-tone'); else r.dataset.tone = t; const oscuro = t === 'auto' ? !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) : t !== 'dia'; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = oscuro ? '#0F1115' : '#F3F4F7';
   aplicarIcono(oscuro); }
@@ -1127,7 +1142,7 @@ function vHistEj() {
 
 /* Datos */
 function vAjustes() {
-  return '<h1>Datos y ajustes</h1>' + (U.msg ? '<p class="aviso inf" role="status">' + esc(U.msg) + '</p>' : '') +
+  return '<h1>Datos y ajustes</h1><p class="sec" id="version-app">Versión <b>V.' + APP_BUILD + '</b> de la app</p>' + (U.msg ? '<p class="aviso inf" role="status">' + esc(U.msg) + '</p>' : '') +
     (!almacenOk ? '<p class="aviso err" role="alert"><b>Almacenamiento no disponible.</b> Los datos se guardan solo mientras la app está abierta; exporta un respaldo.</p>' : '') +
     '<div class="card"><h3>Apariencia</h3><div class="tones" role="group" aria-label="Tono visual">' + TONOS.map(t => '<button type="button" class="tone"' + fk('tema', t.id) + ' aria-pressed="' + (tonoActual() === t.id) + '"><span class="sw">' + t.c.map(c => '<i style="background:' + c + '"></i>').join('') + '</span><span><b>' + t.n + '</b><small>' + t.s + '</small></span></button>').join('') + '</div></div>' +
     (L.fasesDe(C.reglas_raw).length ? '<div class="card"><label for="fase">Fase de progresión</label><select id="fase" data-fase="1">' + L.fasesDe(C.reglas_raw).map(f => '<option value="' + esc(f.id) + '"' + (D.fase === f.id ? ' selected' : '') + '>' + esc(f.id + ' · ' + f.nombre + (f.reps ? ' (' + f.reps.join('–') + ' reps)' : '')) + '</option>').join('') + '</select></div>' : '') +
@@ -1786,6 +1801,7 @@ aplicarTema();
 cargarEmbebido();
 const stVuelta = stHash();
 render(true);
+avisoVersion();
 if (stVuelta) stProbar();
 setTimeout(stReintentar, 2500); window.addEventListener('online', stReintentar);
 if (D.pantalla !== false) pedirWake();
