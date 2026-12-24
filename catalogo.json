@@ -2151,6 +2151,96 @@
     }
    ],
    "fotos_o_guias": []
+  },
+  {
+   "id": "quad-stretch-standing",
+   "nombre": "Elongación de cuádriceps de pie",
+   "categoria": "elongacion",
+   "region": "cuádriceps (muslo anterior)",
+   "tipo": "estatico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 30,
+    "por_lado": true,
+    "descanso_s": 10
+   },
+   "indicaciones": [
+    "De pie sobre una pierna, rodilla de apoyo suelta.",
+    "Flecta la otra rodilla y toma el empeine con la mano del mismo lado, llevando el talón hacia el glúteo.",
+    "Rodillas juntas y pelvis neutra; el brazo libre ayuda al equilibrio.",
+    "Intensidad 3-4/10 en la parte delantera del muslo."
+   ],
+   "errores_comunes": [
+    "Arquear la zona lumbar.",
+    "Separar la rodilla flectada hacia el lado.",
+    "Tirar con fuerza del pie."
+   ],
+   "respiracion": "Respiración lenta.",
+   "regresion": "Apoyar la mano libre en la bicicleta o sujetar el pie con una toalla.",
+   "progresion": "Activar el glúteo y llevar la cadera un poco adelante.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Sin carga relevante sobre el hombro.",
+   "contraindicaciones": "Dolor de rodilla al flectar: reducir el rango.",
+   "momento": [
+    "despues"
+   ],
+   "alternativa_en_casa": "Acostado de lado, con el mismo agarre.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [],
+   "fotos_o_guias": []
+  },
+  {
+   "id": "childs-pose",
+   "nombre": "Postura del niño",
+   "categoria": "elongacion",
+   "region": "zona lumbar, glúteos, espalda",
+   "tipo": "estatico",
+   "equipo": [],
+   "nivel": "principiante",
+   "dosis_defecto": {
+    "series": 2,
+    "reps": null,
+    "segundos": 30,
+    "por_lado": false,
+    "descanso_s": 10
+   },
+   "indicaciones": [
+    "En cuatro apoyos, deja las manos fijas y lleva la cadera hacia los talones.",
+    "Estira los brazos al frente y baja la frente hacia la colchoneta.",
+    "Respira lento, dejando que la espalda se relaje.",
+    "Vuelve a cuatro apoyos sin apuro."
+   ],
+   "errores_comunes": [
+    "Forzar la cadera hasta los talones con dolor.",
+    "Subir los hombros hacia las orejas.",
+    "Contener la respiración."
+   ],
+   "respiracion": "Respiración lenta.",
+   "regresion": "Separar las rodillas o poner un cojín bajo la cadera.",
+   "progresion": "Caminar las manos hacia un lado para incluir el costado.",
+   "precaucion_hombro": false,
+   "nota_hombro": "Sin carga relevante sobre el hombro.",
+   "contraindicaciones": "Dolor de rodilla al flexionar a fondo: omitir.",
+   "momento": [
+    "despues"
+   ],
+   "alternativa_en_casa": "Sentado en una silla, inclinar el tronco sobre los muslos.",
+   "media": {
+    "video_url": null,
+    "imagen_url": null,
+    "fuente": null,
+    "licencia": null
+   },
+   "videos": [],
+   "fotos_o_guias": []
   }
  ],
  "plantillas_rutina": {
@@ -2333,12 +2423,19 @@
    ]
   },
   "post-salida-12min": {
-   "nombre": "Post-salida (18 min)",
+   "nombre": "Post-salida (22 min)",
    "objetivo": "Movilidad y elongación suave tras rodar: intensidad 3-4/10. De pie, luego arrodillado y al final en el suelo.",
-   "duracion_min": 18,
+   "duracion_min": 22,
    "ejercicios": [
     {
      "id": "calf-stretch",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
+     "por_lado": true
+    },
+    {
+     "id": "quad-stretch-standing",
      "series": 2,
      "reps": null,
      "segundos": 30,
@@ -2377,14 +2474,20 @@
      "series": 2,
      "reps": null,
      "segundos": 30,
-     "por_lado": true,
-     "nota": "Para sumar cuádriceps: toma el pie de atrás con la mano."
+     "por_lado": true
     },
     {
      "id": "cat-camel",
      "series": 1,
      "reps": 8,
      "segundos": null,
+     "por_lado": false
+    },
+    {
+     "id": "childs-pose",
+     "series": 2,
+     "reps": null,
+     "segundos": 30,
      "por_lado": false
     },
     {
