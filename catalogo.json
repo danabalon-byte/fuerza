@@ -2280,7 +2280,7 @@
   "rutina-A": {
    "nombre": "Rutina A · Fuerza en casa (2 series)",
    "objetivo": "Fuerza de piernas y tronco con mancuernas. Semana de descarga: mismo peso de las sesiones anteriores, no lo subas. Parar con 2 repeticiones de reserva; descanso 60-90 s. Mínimo si el día no da: Rutina B.",
-   "duracion_min": 30,
+   "duracion_min": 32,
    "ejercicios": [
     {
      "id": "goblet-squat",
@@ -2380,9 +2380,9 @@
    ]
   },
   "pre-salida-6min": {
-   "nombre": "Pre-salida (6 min)",
+   "nombre": "Pre-salida (9 min)",
    "objetivo": "Movilidad dinámica antes de rodar; sin elongación estática sostenida.",
-   "duracion_min": 6,
+   "duracion_min": 9,
    "ejercicios": [
     {
      "id": "cat-camel",
@@ -2429,9 +2429,9 @@
    ]
   },
   "post-salida-12min": {
-   "nombre": "Post-salida (22 min)",
+   "nombre": "Post-salida (26 min)",
    "objetivo": "Movilidad y elongación suave tras rodar: intensidad 3-4/10. De pie, luego arrodillado y al final en el suelo.",
-   "duracion_min": 22,
+   "duracion_min": 26,
    "ejercicios": [
     {
      "id": "calf-stretch",
@@ -2668,7 +2668,7 @@
   "recuperacion-post-brevet": {
    "nombre": "Recuperación post-brevet",
    "objetivo": "Movilidad suave en los 1-3 días posteriores a un brevet; sin fuerza pesada.",
-   "duracion_min": 15,
+   "duracion_min": 20,
    "ejercicios": [
     {
      "id": "cat-camel",
